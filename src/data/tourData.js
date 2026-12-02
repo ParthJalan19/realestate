@@ -38,31 +38,14 @@ export function panoUrl(panoId) {
   return `/assets/pano/${panoId}.webp`;
 }
 
-// Maps each collection & room to its dedicated full-sphere 2:1 equirectangular panorama
-export function roomPanoId(floor, roomId) {
-  if (floor === 0) {
-    return roomId === 'lounge' ? 'lobby-lounge' : 'lobby-main';
-  }
+// Maps each collection to its true AI-generated seamless 360° equirectangular interior panorama
+export function roomPanoId(floor) {
+  if (floor === 0) return 'ai-lobby-360';
   const col = collectionFor(floor).id;
-  if (col === 'signature') {
-    if (['master-bedroom', 'dressing', 'ensuite', 'bedroom-2', 'bathroom'].includes(roomId)) return 'sig-bedroom';
-    if (roomId === 'balcony') return 'sig-balcony';
-    return 'sig-living';
-  }
-  if (col === 'grand') {
-    if (['study-lower', 'study-upper', 'pantry', 'guest-ensuite'].includes(roomId)) return 'grand-study';
-    if (roomId === 'balcony') return 'grand-balcony';
-    return 'grand-living';
-  }
-  if (col === 'sky') {
-    if (['master-bedroom', 'wardrobe', 'spa', 'library'].includes(roomId)) return 'sky-master';
-    if (roomId === 'guest-suites') return 'sky-guest';
-    if (roomId === 'balcony') return 'sky-balcony';
-    return 'sky-living';
-  }
-  if (['bedroom', 'wellness', 'dressing', 'spa-bath'].includes(roomId)) return 'crown-suite';
-  if (roomId === 'terrace') return 'crown-terrace';
-  return 'crown-salon';
+  if (col === 'signature') return 'ai-signature-360';
+  if (col === 'grand') return 'ai-grand-360';
+  if (col === 'sky') return 'ai-sky-360';
+  return 'ai-crown-360';
 }
 
 export const COLLECTIONS = [

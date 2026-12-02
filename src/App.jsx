@@ -35,7 +35,7 @@ export default function App() {
   const [orbitSignal, setOrbitSignal] = useState(null);
   const [towerMode, setTowerMode] = useState('select'); // 'select' (9fe0e918 only) | 'orbit' (360° mode)
   const [orbitInfo, setOrbitInfo] = useState({ index: 0, total: 8, label: 'Main Elevation · 0°', angle: 0 });
-  const [panoState, setPanoState] = useState({ open: false, views: [], initialIndex: 0, title: '' });
+  const [panoState, setPanoState] = useState({ open: false, url: '', title: '', subtitle: '' });
 
   const tourRef = useRef(null);
   const chapters = useMemo(() => buildChapters(floor), [floor]);
@@ -191,37 +191,13 @@ export default function App() {
       : pad2(Math.max(1, Math.round(lerp(1, floor, clamp(localT / 0.72)))));
 
   const openRoom360 = (chapterToOpen = activeChapter) => {
-    const roomList = floor === 0 ? LOBBY.rooms : RESIDENCES[col.id].rooms;
-    const views = [];
-    const seen = new Set();
-    const pushView = (aid, label) => {
-      if (!aid || seen.has(aid)) return;
-      seen.add(aid);
-      views.push({ id: `${aid}-${views.length}`, label, url: assetUrl(aid, true) });
-    };
-
-    let title = chapterToOpen?.room?.name || (floor === 0 ? 'Ground-floor lobby' : col.name);
-    if (chapterToOpen?.kind === 'room') {
-      chapterToOpen.room.views.forEach((aid, idx) => pushView(aid, `${chapterToOpen.room.name} · View ${idx + 1}`));
-      const pos = roomList.findIndex((r) => r.id === chapterToOpen.room.id);
-      // Fill the remaining sides of the 3D 360° room with distinct connected views from the same residence (zero duplicates!)
-      for (let offset = 1; offset < roomList.length && views.length < 4; offset++) {
-        const nextR = roomList[(pos + offset) % roomList.length];
-        if (nextR) pushView(nextR.views[0], nextR.name);
-      }
-    } else if (chapterToOpen?.kind === 'entry') {
-      title = chapterToOpen.res.entry.label;
-      pushView(chapterToOpen.step.asset, title);
-      roomList.slice(0, 3).forEach((r) => pushView(r.views[0], r.name));
-    } else {
-      roomList.slice(0, 4).forEach((r) => pushView(r.views[0], r.name));
-    }
-
+    const title = chapterToOpen?.room?.name || (floor === 0 ? 'Ground-floor lobby' : col.name);
+    const pid = roomPanoId(floor);
     setPanoState({
       open: true,
-      views,
-      initialIndex: 0,
+      url: panoUrl(pid),
       title: `${floorLabel(floor)} · ${title}`,
+      subtitle: 'Seamless 360° spherical interior panorama · Drag in any direction · Scroll to zoom',
     });
   };
 
@@ -621,12 +597,12 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Interactive Spatial Room Viewer (Crisp Multi-Angle Look-Around + Verified 360° Support) */}
+      {/* Pure Seamless 360° Spherical Interior Panorama Modal */}
       <Panorama360Modal
         open={panoState.open}
-        views={panoState.views}
-        initialIndex={panoState.initialIndex}
+        imageUrl={panoState.url}
         title={panoState.title}
+        subtitle={panoState.subtitle}
         onClose={() => setPanoState((s) => ({ ...s, open: false }))}
       />
     </div>
