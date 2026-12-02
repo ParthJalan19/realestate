@@ -165,7 +165,18 @@ export default function PhotorealTower3D({
       }
 
       const showHover = mode === 'select' && a.hoverActive && (kind === 'tower' || kind === 'intro');
-      a.hoverOpacity += ((showHover ? 1 : 0) - a.hoverOpacity) * kFast;
+      const isAscending = kind === 'ascent';
+      const targetOp = isAscending ? 0.92 : showHover ? 1 : 0;
+      a.hoverOpacity += (targetOp - a.hoverOpacity) * kFast;
+
+      if (isAscending) {
+        const curAscFloor = sel === 0 ? 0 : Math.max(1, Math.round(lerp(1, sel, clamp(t / 0.72))));
+        const ascBand = floorBandRect(curAscFloor, HERO_TOWER.shaft);
+        a.targetBandY = ascBand.y;
+        a.targetBandH = ascBand.h;
+        a.lastFloor = curAscFloor;
+      }
+
       a.bandY += (a.targetBandY - a.bandY) * kFast;
       a.bandH += (a.targetBandH - a.bandH) * kFast;
       a.pillX += (a.targetPillX - a.pillX) * kFast;
@@ -174,30 +185,33 @@ export default function PhotorealTower3D({
       const shaft = HERO_TOWER.shaft;
       if (hoverGroupRef.current && hoverRectRef.current) {
         hoverGroupRef.current.style.opacity = a.hoverOpacity.toFixed(3);
-        const rx = a.lastFloor === 0 ? shaft.x1 - 18 : shaft.x1 - 2;
-        const rw = a.lastFloor === 0 ? shaft.x2 - shaft.x1 + 36 : shaft.x2 - shaft.x1 + 4;
+        const rx = a.lastFloor === 0 ? shaft.x1 - 12 : shaft.x1 + 2;
+        const rw = a.lastFloor === 0 ? shaft.x2 - shaft.x1 + 24 : shaft.x2 - shaft.x1 - 4;
         const cy = a.bandY + a.bandH / 2;
         hoverRectRef.current.setAttribute('x', rx.toFixed(1));
         hoverRectRef.current.setAttribute('y', a.bandY.toFixed(2));
         hoverRectRef.current.setAttribute('width', rw.toFixed(1));
         hoverRectRef.current.setAttribute('height', a.bandH.toFixed(2));
         if (hoverBloomRef.current) {
-          hoverBloomRef.current.setAttribute('x', (rx - 14).toFixed(1));
-          hoverBloomRef.current.setAttribute('y', (a.bandY - 6).toFixed(2));
-          hoverBloomRef.current.setAttribute('width', (rw + 28).toFixed(1));
-          hoverBloomRef.current.setAttribute('height', (a.bandH + 12).toFixed(2));
+          hoverBloomRef.current.setAttribute('x', (rx - 4).toFixed(1));
+          hoverBloomRef.current.setAttribute('y', (a.bandY - 4).toFixed(2));
+          hoverBloomRef.current.setAttribute('width', (rw + 8).toFixed(1));
+          hoverBloomRef.current.setAttribute('height', (a.bandH + 8).toFixed(2));
         }
         if (hoverTopRailRef.current && hoverBotRailRef.current) {
-          hoverTopRailRef.current.setAttribute('x1', (rx - 6).toFixed(1));
-          hoverTopRailRef.current.setAttribute('x2', (rx + rw + 6).toFixed(1));
+          hoverTopRailRef.current.setAttribute('x1', rx.toFixed(1));
+          hoverTopRailRef.current.setAttribute('x2', (rx + rw).toFixed(1));
           hoverTopRailRef.current.setAttribute('y1', a.bandY.toFixed(2));
           hoverTopRailRef.current.setAttribute('y2', a.bandY.toFixed(2));
-          hoverBotRailRef.current.setAttribute('x1', (rx - 6).toFixed(1));
-          hoverBotRailRef.current.setAttribute('x2', (rx + rw + 6).toFixed(1));
+          hoverBotRailRef.current.setAttribute('x1', rx.toFixed(1));
+          hoverBotRailRef.current.setAttribute('x2', (rx + rw).toFixed(1));
           hoverBotRailRef.current.setAttribute('y1', (a.bandY + a.bandH).toFixed(2));
           hoverBotRailRef.current.setAttribute('y2', (a.bandY + a.bandH).toFixed(2));
         }
         if (hoverLineRef.current && hoverDotRef.current) {
+          const lineVis = showHover && !isAscending ? '1' : '0';
+          hoverLineRef.current.style.opacity = lineVis;
+          hoverDotRef.current.style.opacity = lineVis;
           hoverLineRef.current.setAttribute('x1', (rx + rw + 6).toFixed(1));
           hoverLineRef.current.setAttribute('x2', (rx + rw + 36).toFixed(1));
           hoverLineRef.current.setAttribute('y1', cy.toFixed(2));
@@ -208,7 +222,7 @@ export default function PhotorealTower3D({
       }
 
       if (pillRef.current) {
-        pillRef.current.style.opacity = a.hoverOpacity.toFixed(3);
+        pillRef.current.style.opacity = (showHover ? a.hoverOpacity : 0).toFixed(3);
         pillRef.current.style.transform = `translate3d(${a.pillX.toFixed(1)}px, ${(a.pillY - 26).toFixed(1)}px, 0)`;
       }
     };
@@ -395,41 +409,46 @@ export default function PhotorealTower3D({
           aria-label="The Aurelia Residences Tower"
         >
           <defs>
-            <linearGradient id="goldFloorGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#d4b072" stopOpacity="0.08" />
-              <stop offset="12%" stopColor="#f8df9d" stopOpacity="0.55" />
-              <stop offset="50%" stopColor="#fff7dd" stopOpacity="0.78" />
-              <stop offset="88%" stopColor="#f8df9d" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#d4b072" stopOpacity="0.08" />
+            {/* Realistic Off-White / Alabaster Interior Architectural Light */}
+            <linearGradient id="offWhiteFloorGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#f8f5ef" stopOpacity="0.06" />
+              <stop offset="10%" stopColor="#faf7f0" stopOpacity="0.62" />
+              <stop offset="50%" stopColor="#fffdf8" stopOpacity="0.82" />
+              <stop offset="90%" stopColor="#faf7f0" stopOpacity="0.62" />
+              <stop offset="100%" stopColor="#f8f5ef" stopOpacity="0.06" />
             </linearGradient>
-            <linearGradient id="floorBloomGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#d4b072" stopOpacity="0" />
-              <stop offset="22%" stopColor="#ffdfa0" stopOpacity="0.32" />
-              <stop offset="50%" stopColor="#fff3cc" stopOpacity="0.46" />
-              <stop offset="78%" stopColor="#ffdfa0" stopOpacity="0.32" />
-              <stop offset="100%" stopColor="#d4b072" stopOpacity="0" />
+            <linearGradient id="offWhiteBloomGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#f8f5ef" stopOpacity="0" />
+              <stop offset="15%" stopColor="#faf6ee" stopOpacity="0.28" />
+              <stop offset="50%" stopColor="#fffcf5" stopOpacity="0.42" />
+              <stop offset="85%" stopColor="#faf6ee" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#f8f5ef" stopOpacity="0" />
             </linearGradient>
-            <linearGradient id="railGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#d4b072" stopOpacity="0.15" />
-              <stop offset="20%" stopColor="#ffe7ae" stopOpacity="0.95" />
-              <stop offset="50%" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="80%" stopColor="#ffe7ae" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#d4b072" stopOpacity="0.15" />
+            <linearGradient id="offWhiteRailGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#f5f1e8" stopOpacity="0" />
+              <stop offset="16%" stopColor="#faf6ee" stopOpacity="0.55" />
+              <stop offset="50%" stopColor="#ffffff" stopOpacity="0.72" />
+              <stop offset="84%" stopColor="#faf6ee" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#f5f1e8" stopOpacity="0" />
             </linearGradient>
-            <linearGradient id="selFloorGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#d4b072" stopOpacity="0.1" />
-              <stop offset="50%" stopColor="#f0cf88" stopOpacity="0.44" />
-              <stop offset="100%" stopColor="#d4b072" stopOpacity="0.1" />
-            </linearGradient>
-            <filter id="goldGlow" x="-25%" y="-140%" width="150%" height="380%">
-              <feGaussianBlur stdDeviation="5.5" result="blur" />
+            {/* Architectural Window-Bay Mask: blocks light over the vertical stone pilasters so light shines ONLY through the glass bays! */}
+            <mask id="windowBayMask">
+              <rect x="550" y="100" width="280" height="600" fill="white" />
+              {/* Vertical limestone structural pilasters on 9fe0e918.png */}
+              <rect x="615" y="100" width="9" height="515" fill="black" fillOpacity="0.78" />
+              <rect x="659" y="100" width="11" height="515" fill="black" fillOpacity="0.82" />
+              <rect x="706" y="100" width="11" height="515" fill="black" fillOpacity="0.82" />
+              <rect x="752" y="100" width="9" height="515" fill="black" fillOpacity="0.78" />
+            </mask>
+            <filter id="softOffWhiteGlow" x="-20%" y="-140%" width="140%" height="380%">
+              <feGaussianBlur stdDeviation="4.5" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
-            <filter id="softBloom" x="-25%" y="-160%" width="150%" height="420%">
-              <feGaussianBlur stdDeviation="8" />
+            <filter id="softBloom" x="-20%" y="-160%" width="140%" height="420%">
+              <feGaussianBlur stdDeviation="6.5" />
             </filter>
           </defs>
 
@@ -460,62 +479,40 @@ export default function PhotorealTower3D({
             </g>
           )}
 
-          {/* Floor highlights only shown in Floor Selection mode or Ascent */}
+          {/* Realistic Off-White Architectural Light — ONLY active while cursor glides over the tower (or during scroll ascent), NEVER stuck! */}
           {(towerMode === 'select' || chapterKind === 'ascent') && (
-            <>
-              <g className="floor-band-selected" filter="url(#goldGlow)">
-                <rect
-                  x={selRect.x}
-                  y={selRect.y}
-                  width={selRect.w}
-                  height={selRect.h}
-                  rx="2"
-                  fill="url(#selFloorGrad)"
-                  stroke="#ebd09d"
-                  strokeWidth="1.25"
-                />
-                <line
-                  x1={selRect.x - 16}
-                  x2={selRect.x}
-                  y1={selRect.y + selRect.h / 2}
-                  y2={selRect.y + selRect.h / 2}
-                  stroke="#ebd09d"
-                  strokeWidth="1.4"
-                />
-                <circle cx={selRect.x - 18} cy={selRect.y + selRect.h / 2} r="3" fill="#ebd09d" />
-              </g>
-
-              <g ref={hoverGroupRef} style={{ opacity: 0 }}>
-                {/* Warm interior façade light spill (screen blend makes the glass glow from within!) */}
+            <g ref={hoverGroupRef} style={{ opacity: 0 }}>
+              {/* Masked to the actual glass window bays between the vertical stone columns */}
+              <g mask="url(#windowBayMask)">
                 <rect
                   ref={hoverBloomRef}
-                  x={HERO_TOWER.shaft.x1 - 16}
-                  y="354"
-                  width={HERO_TOWER.shaft.x2 - HERO_TOWER.shaft.x1 + 32}
-                  height="19"
-                  rx="6"
-                  fill="url(#floorBloomGrad)"
+                  x={HERO_TOWER.shaft.x1 - 2}
+                  y="356"
+                  width={HERO_TOWER.shaft.x2 - HERO_TOWER.shaft.x1 + 4}
+                  height="15"
+                  rx="3"
+                  fill="url(#offWhiteBloomGrad)"
                   filter="url(#softBloom)"
                   style={{ mixBlendMode: 'screen' }}
                 />
                 <rect
                   ref={hoverRectRef}
-                  x={HERO_TOWER.shaft.x1 - 2}
+                  x={HERO_TOWER.shaft.x1 + 2}
                   y="360"
-                  width={HERO_TOWER.shaft.x2 - HERO_TOWER.shaft.x1 + 4}
+                  width={HERO_TOWER.shaft.x2 - HERO_TOWER.shaft.x1 - 4}
                   height="7"
-                  rx="1.5"
-                  fill="url(#goldFloorGrad)"
+                  rx="1"
+                  fill="url(#offWhiteFloorGrad)"
                   style={{ mixBlendMode: 'screen' }}
                 />
-                {/* Crisp twin champagne-gold architectural slab rails */}
-                <line ref={hoverTopRailRef} stroke="url(#railGrad)" strokeWidth="1.25" filter="url(#goldGlow)" />
-                <line ref={hoverBotRailRef} stroke="url(#railGrad)" strokeWidth="1.25" filter="url(#goldGlow)" />
-                {/* Leader line to floating floor pill */}
-                <line ref={hoverLineRef} stroke="#f5d996" strokeWidth="1.3" strokeDasharray="3 2" />
-                <circle ref={hoverDotRef} r="3.4" fill="#fff7dd" filter="url(#goldGlow)" />
               </g>
-            </>
+              {/* Whisper-thin off-white slab reflections */}
+              <line ref={hoverTopRailRef} stroke="url(#offWhiteRailGrad)" strokeWidth="0.9" />
+              <line ref={hoverBotRailRef} stroke="url(#offWhiteRailGrad)" strokeWidth="0.9" />
+              {/* Clean off-white leader line to floating floor pill */}
+              <line ref={hoverLineRef} stroke="rgba(250, 246, 239, 0.7)" strokeWidth="1.1" strokeDasharray="3 3" />
+              <circle ref={hoverDotRef} r="2.8" fill="#faf6ef" filter="url(#softOffWhiteGlow)" />
+            </g>
           )}
         </svg>
       </div>
