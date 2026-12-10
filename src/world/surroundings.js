@@ -75,25 +75,26 @@ export function buildSurroundings({ mobile = false } = {}) {
 
   // buildings: 4 height classes x 3 painted facade types, windows UV-scaled so floors stay 3.6 m
   const CLASSES = [{ h: 22 }, { h: 46 }, { h: 90 }, { h: 170 }], TYPES = ['office', 'resid', 'brick'];
-  const PAINT = {
-    office: ['#ffffff', '#e4edf2', '#dde8e4', '#d3d9de', '#ebe6de'],
-    resid: ['#e7e2d8', '#d6d0c4', '#c6c3bb', '#ece6da', '#d5cab8', '#bcc0c2', '#e0d9cc'],
-    brick: ['#b4684c', '#a05843', '#bf7a58', '#8c5543', '#ae6a42', '#9d6b57']
+  const PAINT = { // Indian neighbourhood: limewashed and distempered colour, terracotta, some glass offices
+    office: ['#ffffff', '#e4edf2', '#dde8e4', '#d3d9de'],
+    resid: ['#f1e3c4', '#e9c46a', '#e7a98f', '#f2b8c0', '#a9c9de', '#b7d7c0', '#f5efe2', '#d98c6a', '#c9d6a3', '#ecd9a8', '#d9b99b'],
+    brick: ['#b4684c', '#a05843', '#bf7a58', '#c47a5a', '#ae6a42', '#9d6b57']
   };
+
   const pickType = cls => { const r = rnd(), w = [[0.1, 0.5, 0.4], [0.3, 0.4, 0.3], [0.75, 0.2, 0.05], [0.88, 0.12, 0]][cls]; return r < w[0] ? 0 : r < w[0] + w[1] ? 1 : 2; };
   const lots = [], N = Math.floor(1500 / PITCH), blds = [];
   for (let i = -N; i <= N; i++) for (let j = -N; j <= N; j++) {
     const near = Math.max(Math.abs(i), Math.abs(j)), cx = i * PITCH, cz = j * PITCH, h = cellHash(i, j), d = Math.hypot(i, j);
     if (near === 0 || inRiver(cx, cz, 70) || Math.hypot(cx, cz) > 1450) continue;
     if (near <= 1 || h < (near <= 2 ? 0.34 : 0.14)) { lots.push({ park: true, cx, cz, i, j }); continue; }
-    const cap = near <= 2 ? 80 : 190, want = 14 + Math.pow(rnd(), 2.1) * 190 * Math.max(0.25, 1 - d / 15);
-    const hh = Math.min(cap, want), cls = hh < 34 ? 0 : hh < 70 ? 1 : hh < 130 ? 2 : 3, type = pickType(cls);
-    lots.push({ cx, cz, cls, hh, i, j });
-    const parts = rnd() < 0.35 ? [[-24, (rnd() - 0.5) * 16, 28 + rnd() * 10, 34 + rnd() * 24, hh * (0.7 + rnd() * 0.4)], [24, (rnd() - 0.5) * 16, 28 + rnd() * 10, 34 + rnd() * 24, hh * (0.7 + rnd() * 0.4)]] : [[(rnd() - 0.5) * 10, (rnd() - 0.5) * 10, 44 + rnd() * 24, 44 + rnd() * 26, hh]];
-    for (const [ox, oz, w, dd, h2] of parts) {
-      const c2 = h2 < 34 ? 0 : h2 < 70 ? 1 : h2 < 130 ? 2 : 3;
-      blds.push({ cls: c2, type, x: cx + ox, z: cz + oz, w, d: dd, h: h2, y: 0 });
-      if (c2 >= 2 && rnd() < 0.55) blds.push({ cls: 0, type, x: cx + ox + (rnd() - 0.5) * 6, z: cz + oz + (rnd() - 0.5) * 6, w: w * 0.6, d: dd * 0.6, h: 22, y: h2 }); // setback crown
+    // dense mid-rise blocks: a 2 x 2 (near) or 3 x 3 grid of narrow plots, G+3 to G+12 with the odd taller block
+    lots.push({ cx, cz, cls: 0, hh: 30, i, j });
+    const sub = near <= 2 ? 2 : 3, cell = BLOCK / sub, hMax = near <= 2 ? 34 : (d > 6 ? 70 : 48);
+    for (let a = 0; a < sub; a++) for (let c = 0; c < sub; c++) {
+      if (rnd() < 0.08) continue; // an open plot or a small shrine
+      const w = cell - 4 + rnd() * 3, dd = cell - 4 + rnd() * 3, h2 = 10.5 + Math.pow(rnd(), 1.7) * hMax * (rnd() < 0.1 ? 1.8 : 1);
+      const c2 = h2 < 34 ? 0 : h2 < 70 ? 1 : h2 < 130 ? 2 : 3, r = rnd(), type = r < 0.1 ? 0 : r < 0.62 ? 1 : 2;
+      blds.push({ cls: c2, type, x: cx + (a - (sub - 1) / 2) * cell + (rnd() - 0.5) * 2, z: cz + (c - (sub - 1) / 2) * cell + (rnd() - 0.5) * 2, w, d: dd, h: h2, y: 0 });
     }
   }
   const lit = litWindowsTexture(), mkMat = tex => new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, metalness: 0.08, envMapIntensity: 0.9, emissive: 0xffffff, emissiveMap: lit, emissiveIntensity: 0 });
@@ -110,7 +111,7 @@ export function buildSurroundings({ mobile = false } = {}) {
   }));
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), col = new THREE.Color(), sc = new THREE.Vector3(), ps = new THREE.Vector3();
   const roofN = Math.min(blds.length * 3, 3000), roofBoxes = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: 0xa9a8a2, roughness: 0.9 }), roofN);
-  const tanks = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 12).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: 0x8a6f5a, roughness: 0.8 }), Math.max(1, blds.length));
+  const tanks = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 12).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: 0x1c2024, roughness: 0.6 }), Math.max(1, blds.length));
   let rb = 0, tk = 0;
   for (const b of blds) {
     const im = meshes[b.cls][b.type], k = im.count++;
@@ -118,7 +119,7 @@ export function buildSurroundings({ mobile = false } = {}) {
     im.setColorAt(k, col.set(PAINT[TYPES[b.type]][Math.floor(rnd() * PAINT[TYPES[b.type]].length)]).offsetHSL(0, 0, (rnd() - 0.5) * 0.04));
     const top = b.y + b.h;
     for (let u = 0; u < 3 && rb < roofN; u++) { const w = 2 + rnd() * 5, dd = 2 + rnd() * 4; m.compose(ps.set(b.x + (rnd() - 0.5) * (b.w - w - 2), top, b.z + (rnd() - 0.5) * (b.d - dd - 2)), q.identity(), sc.set(w, 1.2 + rnd() * 2.2, dd)); roofBoxes.setMatrixAt(rb++, m); }
-    if (b.cls <= 1) { const r = 1.6 + rnd() * 1.2; m.compose(ps.set(b.x + (rnd() - 0.5) * (b.w * 0.6), top, b.z + (rnd() - 0.5) * (b.d * 0.6)), q.identity(), sc.set(r, 3.2, r)); tanks.setMatrixAt(tk++, m); }
+    if (b.cls <= 2) { const r = 1.2 + rnd() * 0.9; m.compose(ps.set(b.x + (rnd() - 0.5) * (b.w * 0.6), top, b.z + (rnd() - 0.5) * (b.d * 0.6)), q.identity(), sc.set(r, 3.2, r)); tanks.setMatrixAt(tk++, m); }
   }
   roofBoxes.count = rb; tanks.count = tk; roofBoxes.frustumCulled = tanks.frustumCulled = false; g.add(roofBoxes, tanks);
   meshes.flat().forEach(im => { if (im.instanceColor) im.instanceColor.needsUpdate = true; im.instanceMatrix.needsUpdate = true; });
@@ -131,7 +132,7 @@ export function buildSurroundings({ mobile = false } = {}) {
     if (tc >= MAXT || inRiver(x, z, 12)) return; const th = 2.2 * s, r = 2.6 * s;
     m.compose(new THREE.Vector3(x, 0, z), q.identity(), sc.set(1, th, 1)); trunks.setMatrixAt(tc, m);
     m.compose(new THREE.Vector3(x, th + r * 0.7, z), q.identity(), sc.set(r, r * 0.88, r)); crowns.setMatrixAt(tc, m);
-    crowns.setColorAt(tc, col.setHSL(0.2 + rnd() * 0.12, 0.35 + rnd() * 0.25, 0.42 + rnd() * 0.22)); tc++;
+    if (rnd() < 0.07) col.setHSL(0.02 + rnd() * 0.04, 0.8, 0.5); else col.setHSL(0.2 + rnd() * 0.12, 0.35 + rnd() * 0.25, 0.4 + rnd() * 0.2); crowns.setColorAt(tc, col); tc++; // a few flame-of-the-forest crowns among neem and peepal
   };
   for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) for (let k = 0; k < 11; k++) tree(a * (44 + rnd() * 58), b * (44 + rnd() * 58), 1.1 + rnd() * 0.6);
   for (let k = 0; k < 44; k++) { const a = (k / 44) * Math.PI * 2; if (Math.abs(Math.sin(a)) < 0.2 && Math.cos(a) > 0) continue; tree(Math.cos(a) * 138, Math.sin(a) * 138, 1.3 + rnd() * 0.5); }
@@ -144,6 +145,14 @@ export function buildSurroundings({ mobile = false } = {}) {
   crowns.count = trunks.count = tc; crowns.instanceMatrix.needsUpdate = trunks.instanceMatrix.needsUpdate = true; if (crowns.instanceColor) crowns.instanceColor.needsUpdate = true;
   crowns.castShadow = false; crowns.frustumCulled = trunks.frustumCulled = false; g.add(trunks, crowns);
 
+
+  // a small stone temple with a stepped shikhara and a gold kalash, on a park lot beside the plaza
+  { const sand = new THREE.MeshStandardMaterial({ color: 0xd9b98a, roughness: 0.9 }), gold = new THREE.MeshStandardMaterial({ color: 0xd4a62a, roughness: 0.3, metalness: 0.85 }), red = new THREE.MeshBasicMaterial({ color: 0xe8541c });
+    const t = new THREE.Group(); t.position.set(-168, 0, 150);
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(18, 1.2, 18).translate(0, 0.6, 0), sand), hall = new THREE.Mesh(new THREE.BoxGeometry(11, 5.5, 11).translate(0, 3.9, 0), sand); t.add(plinth, hall);
+    for (let k = 0; k < 7; k++) { const s2 = 9 - k * 1.1, h = 2.2; const lvl = new THREE.Mesh(new THREE.BoxGeometry(s2, h, s2).translate(0, 6.6 + k * 1.9 + h / 2, 0), sand); t.add(lvl); }
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.9, 2.2, 10).translate(0, 6.6 + 7 * 1.9 + 3.2, 0), gold), pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 4, 6).translate(0, 6.6 + 7 * 1.9 + 5.2, 0), gold), flag = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1).translate(0.9, 6.6 + 7 * 1.9 + 6.6, 0), red); flag.material.side = THREE.DoubleSide;
+    t.add(tip, pole, flag); t.traverse(o => { o.castShadow = true; }); g.add(t); }
   // street lights (poles + warm heads) along the main roads and the plaza drive
   const lampPos = [];
   for (let k = 0; k < 36; k++) { const a = (k / 36) * Math.PI * 2; lampPos.push([Math.cos(a) * 118, Math.sin(a) * 118]); }
@@ -156,10 +165,10 @@ export function buildSurroundings({ mobile = false } = {}) {
 
 
   // plaza dressing from the renders: cypress columns, clipped hedges, a fountain and pedestrians
-  { const cyp = new THREE.InstancedMesh(new THREE.ConeGeometry(1.1, 7, 7).translate(0, 3.5, 0), new THREE.MeshStandardMaterial({ color: 0x24402a, roughness: 1 }), 40), hed = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 1, 1.4).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: 0x3a5a30, roughness: 1 }), 40);
+  { const cyp = new THREE.InstancedMesh(new THREE.ConeGeometry(0.8, 5, 7).translate(0, 2.5, 0), new THREE.MeshStandardMaterial({ color: 0x24402a, roughness: 1 }), 40);
     const rr = lcg(77); let n = 0;
-    for (let k = 0; k < 40; k++) { const a = (k / 40) * Math.PI * 2, rad = 72 + (k % 2) * 4; m.compose(ps.set(Math.cos(a) * rad, 0, Math.sin(a) * rad * 0.9 + 14), q.identity(), sc.set(1, 0.8 + rr() * 0.5, 1)); cyp.setMatrixAt(n, m); m.compose(ps.set(Math.cos(a) * (rad - 5), 0, Math.sin(a) * (rad - 5) * 0.9 + 14), q.setFromAxisAngle(up, -a), sc.set(1, 1, 1)); hed.setMatrixAt(n++, m); }
-    cyp.castShadow = true; g.add(cyp, hed);
+    for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2, rad = 80; m.compose(ps.set(Math.cos(a) * rad, 0, Math.sin(a) * rad * 0.9 + 14), q.identity(), sc.set(1, 0.8 + rr() * 0.5, 1)); cyp.setMatrixAt(n++, m); }
+    cyp.count = n; cyp.castShadow = true; g.add(cyp);
     const fb = new THREE.Mesh(new THREE.CylinderGeometry(7, 7.4, 0.8, 32).translate(0, 0.4, 0), new THREE.MeshStandardMaterial({ color: 0xcfc9bc, roughness: 0.8 })); fb.position.set(0, 0, 58);
     const fw = new THREE.Mesh(new THREE.CylinderGeometry(6.4, 6.4, 0.1, 32).translate(0, 0.75, 0), new THREE.MeshStandardMaterial({ color: 0x4f8ea6, roughness: 0.05, metalness: 0.2 })); fw.position.copy(fb.position);
     const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.3, 4.5, 8).translate(0, 3, 0), new THREE.MeshStandardMaterial({ color: 0xe8f4ff, transparent: true, opacity: 0.55, roughness: 0.1 })); jet.position.copy(fb.position);
@@ -168,7 +177,7 @@ export function buildSurroundings({ mobile = false } = {}) {
     for (let k = 0; k < 70; k++) { const a = rr() * Math.PI * 2, rad = 30 + rr() * 38; m.compose(ps.set(Math.cos(a) * rad, 0, Math.sin(a) * rad * 0.9 + 14), q.identity(), sc.set(1, 0.9 + rr() * 0.2, 1)); ped.setMatrixAt(k, m); ped.setColorAt(k, col.set(pc[k % pc.length])); }
     g.add(ped); }
   // traffic: cars drive the outer roads (kept off the plaza), headlights glow after dusk
-  const NC = mobile ? 60 : 130, carColors = ['#f4f4f2', '#c9ccd0', '#2c2f35', '#b8372f', '#2f5f9e', '#e0b13a', '#6f7378'];
+  const NC = mobile ? 60 : 130, carColors = ['#f4f4f2', '#f4f4f2', '#f2c230', '#f2c230', '#2f7d3a', '#c9ccd0', '#b8372f', '#2f5f9e'];
   const carBody = new THREE.InstancedMesh(new THREE.BoxGeometry(4.3, 1.35, 1.9).translate(0, 0.85, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, metalness: 0.5 }), NC);
   const carLightMat = new THREE.MeshBasicMaterial({ color: 0xffe6b0, toneMapped: false });
   const carLights = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.26, 1.5).translate(2.2, 0.85, 0), carLightMat, NC);
