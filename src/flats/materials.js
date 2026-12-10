@@ -113,7 +113,7 @@ export const M = {
   roomB: () => std('roomB', { color: 0xe8e0d2, roughness: 0.94 }),
   roomC: () => std('roomC', { color: 0xe3dccf, roughness: 0.9 }),
   plasterDark: () => std('plasterDark', { color: 0xe4ddd0, roughness: 0.92 }),
-  ceiling: () => std('ceiling', { color: 0xfffdf8, roughness: 1 }),
+  ceiling: () => { const k = !cache.has('ceiling'); const m = std('ceiling', { color: 0xfffdf8, roughness: 0.95, sheen: 0.2, sheenRoughness: 1 }); if (k && noiseTex()) { const n = noiseTex().clone(); n.repeat.set(7, 7); n.needsUpdate = true; m.bumpMap = n; m.bumpScale = 0.12; } return m; },
   glass: () => std('glass', { color: 0xcfe3ea, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.22, envMapIntensity: 1.2, depthWrite: false }),
   mirror: () => std('mirror', { color: 0xdfe7ea, roughness: 0.04, metalness: 1, envMapIntensity: 1.2 }),
   trim: () => std('trim', { color: 0xf6f1e8, roughness: 0.38, clearcoat: 0.3, clearcoatRoughness: 0.3 }),

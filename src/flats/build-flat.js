@@ -86,6 +86,7 @@ export function buildFlat(layout) {
     }
     for (const c of cuts) {
       const w = c.b - c.a;
+      if ((c.type === 'door' || c.type === 'open') && wl.rooms.length === 2 && byId[wl.rooms[0]].floor !== byId[wl.rooms[1]].floor) walls.add(wallBox(w, 0.016, 0.07, 0.005, M.brass(), wl.axis, c.a, wl.c)); // brass threshold strip where the floor finish changes
       if (c.type === 'door' || c.type === 'open') {
         walls.add(wallBox(w, WALL_H - DOOR_H, t, DOOR_H, mat, wl.axis, c.a, wl.c));
         if (c.type === 'door') {
@@ -129,8 +130,13 @@ export function buildFlat(layout) {
     const [x, z, w, d] = r.rect;
     const p = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w * 0.4, 1.6), Math.min(d * 0.4, 1.6)).rotateX(Math.PI / 2), lampMat);
     p.position.set(x + w / 2, WALL_H - 0.01, z + d / 2); lights.add(p);
-    // LED cove: a warm glowing strip just inside the crown moulding
-    if (roomKind(r) !== 'bath' && w > 2.2 && d > 2.2) { const i0 = 0.16, cv = (cw, cd, cx, cz) => { const q = new THREE.Mesh(new THREE.BoxGeometry(cw, 0.02, cd), lampMat); q.position.set(cx, WALL_H - 0.06, cz); lights.add(q); };
+    // false ceiling: a dropped plaster soffit around the room with an LED cove washing the recessed centre
+    if (roomKind(r) !== 'bath' && roomKind(r) !== 'wardrobe' && w > 2.6 && d > 2.6) {
+      const sw = 0.42, sh = 0.11, soff = (bw, bd, cx, cz) => { const q = new THREE.Mesh(new THREE.BoxGeometry(bw, sh, bd), M.ceiling()); q.position.set(cx, WALL_H - sh / 2, cz); lights.add(q); },
+        led = (bw, bd, cx, cz) => { const q = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.012, bd), lampMat); q.position.set(cx, WALL_H - 0.004, cz); lights.add(q); };
+      soff(w, sw, x + w / 2, z + sw / 2); soff(w, sw, x + w / 2, z + d - sw / 2); soff(sw, d - 2 * sw, x + sw / 2, z + d / 2); soff(sw, d - 2 * sw, x + w - sw / 2, z + d / 2);
+      const e = sw + 0.045; led(w - 2 * sw, 0.04, x + w / 2, z + e); led(w - 2 * sw, 0.04, x + w / 2, z + d - e); led(0.04, d - 2 * sw, x + e, z + d / 2); led(0.04, d - 2 * sw, x + w - e, z + d / 2);
+    } else if (roomKind(r) !== 'bath' && w > 2.2 && d > 2.2) { const i0 = 0.16, cv = (cw, cd, cx, cz) => { const q = new THREE.Mesh(new THREE.BoxGeometry(cw, 0.02, cd), lampMat); q.position.set(cx, WALL_H - 0.06, cz); lights.add(q); };
       cv(w - 2 * i0, 0.04, x + w / 2, z + i0); cv(w - 2 * i0, 0.04, x + w / 2, z + d - i0); cv(0.04, d - 2 * i0, x + i0, z + d / 2); cv(0.04, d - 2 * i0, x + w - i0, z + d / 2); }
     if (roomKind(r) === 'living' && w > 3 && d > 3) lights.add(pendants(x + w / 2, z + d / 2, WALL_H));
     // recessed downlights on a loose grid: trim ring + glowing lens
