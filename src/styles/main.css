@@ -261,3 +261,15 @@ body[data-act="zone"] .ov-zone{transform:none!important;pointer-events:auto}
   .zcard{flex:0 0 132px;aspect-ratio:3/4;scroll-snap-align:start}
 }
 body[data-act="zone"] #btn-ext{bottom:auto;top:100px}
+
+/* ---- compact corner residence picker: a small sliding strip ---- */
+.ov-zone{left:clamp(14px,2vw,28px)!important;bottom:clamp(14px,3vh,28px)!important;width:min(400px,calc(100vw - 120px))!important;padding:14px 14px 12px!important;border-radius:20px!important}
+.ov-zone .eyebrow{font-size:9.5px}
+.ov-zone h2{font-size:clamp(20px,2vw,24px)!important;margin:0 0 2px!important}
+#zone-cards{display:flex!important;gap:8px!important;margin-top:10px!important;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--brass) transparent}
+#zone-cards::-webkit-scrollbar{height:4px}
+#zone-cards::-webkit-scrollbar-thumb{background:var(--brass);border-radius:4px}
+.zcard{flex:0 0 112px!important;aspect-ratio:3/4!important;border-radius:12px!important;scroll-snap-align:start}
+.zcard span{left:8px!important;right:8px!important;bottom:8px!important;font-size:14px!important}
+.zcard span small{font-size:8.5px!important;letter-spacing:.1em!important;margin-top:3px!important}
+@media (max-width:900px){.ov-zone{width:calc(100vw - 24px - 84px)!important;left:12px!important;bottom:12px!important}.zcard{flex-basis:104px!important}}
