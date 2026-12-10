@@ -242,3 +242,22 @@ body.ext-on #zone-labels,body.ext-on #floor-tip{display:none}
   .ov-plan #room-list,.ov-plan .lede{display:none}
   .ov-plan h2{font-size:28px}
 }
+
+/* ---- simplified residence picker: no floating floor pills, one clean glass panel ---- */
+#zone-labels{display:none!important}
+.ov-zone{left:clamp(14px,3vw,48px);right:auto;bottom:clamp(16px,5vh,48px);width:min(920px,calc(100vw - 150px));max-width:none;padding:22px clamp(16px,2.4vw,28px) 20px;border-radius:26px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.55);box-shadow:0 20px 60px rgba(30,22,10,.18);transform:translateY(20px)}
+body[data-act="zone"] .ov-zone{transform:none!important;pointer-events:auto}
+.ov-zone h2{font-size:clamp(26px,3.4vw,40px);margin:2px 0 0}
+.ov-zone .eyebrow{margin:0}
+#zone-cards{grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.zcard{aspect-ratio:4/5;border-radius:14px}
+.zcard span{left:10px;right:10px;bottom:10px;font-size:clamp(15px,1.5vw,19px);line-height:1.1}
+.zcard span small{font-size:9.5px;letter-spacing:.12em;white-space:nowrap;margin-top:5px}
+@media (max-width:900px){
+  .ov-zone{bottom:12px;padding:16px 14px;width:calc(100vw - 24px - 84px)}
+  .ov-right{right:calc(14px + 84px)!important;max-width:calc(100vw - 150px)}
+  #zone-cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+  #zone-cards::-webkit-scrollbar{display:none}
+  .zcard{flex:0 0 132px;aspect-ratio:3/4;scroll-snap-align:start}
+}
+body[data-act="zone"] #btn-ext{bottom:auto;top:100px}
