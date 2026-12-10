@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { M, isSoft, lampMat } from './materials.js';
 import { rbox } from './shapes.js';
+const CER = new THREE.MeshPhysicalMaterial({ color: 0xf8f9f9, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 });
+const CHROME = new THREE.MeshStandardMaterial({ color: 0xe4e8ec, metalness: 1, roughness: 0.14 });
 
 const box = (w, h, d, mat, x = 0, y = 0, z = 0) => {
   const m = new THREE.Mesh(rbox(w, h, d, isSoft(mat)), mat);
@@ -53,19 +55,40 @@ export const FURN = {
     }
     return g;
   },
-  island: ({ s: [w, d] = [1.8, 0.8] }) => G(box(w, 0.86, d, M.walnut(), 0, 0, 0), box(w + 0.08, 0.04, d + 0.08, M.stone(), 0, 0.86, 0), box(w - 0.1, 0.035, 0.01, M.brass(), 0, 0.62, d / 2 + 0.006), box(w - 0.1, 0.035, 0.01, M.brass(), 0, 0.36, d / 2 + 0.006), box(w, 0.07, d, M.dark(), 0, 0, 0)),
+  dressingIsland: ({ s: [w, d] = [1.8, 0.8] }) => G(box(w, 0.86, d, M.walnut(), 0, 0, 0), box(w + 0.08, 0.04, d + 0.08, M.stone(), 0, 0.86, 0), box(w - 0.1, 0.035, 0.01, M.brass(), 0, 0.62, d / 2 + 0.006), box(w - 0.1, 0.035, 0.01, M.brass(), 0, 0.36, d / 2 + 0.006), box(w, 0.07, d, M.dark(), 0, 0, 0)),
   mirror: ({ s: [w, d] = [0.9, 0.04] }) => G(box(w + 0.08, 2.1, 0.05, M.brass(), 0, 0.05, 0), box(w, 2.02, 0.06, M.mirror(), 0, 0.09, 0.005)),
   ottoman: ({ s: [w, d] = [1.1, 0.5] }) => G(box(w, 0.42, d, M.fabricAccent(), 0, 0.03, 0), box(w, 0.03, d, M.brass(), 0, 0, 0)),
-  vanity: ({ s: [w, d] = [1.4, 0.55] }) => G(box(w, 0.8, d, M.walnut(), 0, 0, 0), box(w, 0.05, d + 0.04, M.stone(), 0, 0.8, 0), box(w * 0.5, 0.9, 0.04, new THREE.MeshStandardMaterial({ color: 0xdfe7ea, roughness: 0.05, metalness: 1 }), 0, 1.15, -d / 2 + 0.02)),
-  toilet: () => G(box(0.4, 0.4, 0.55, M.stone(), 0, 0, 0.05), box(0.4, 0.5, 0.18, M.stone(), 0, 0.4, -0.22)),
-  shower: ({ s: [w, d] = [1.2, 1.2] }) => {
-    const g = G(box(w, 0.05, d, M.stone(), 0, 0, 0));
-    const p1 = new THREE.Mesh(new THREE.BoxGeometry(w, 2.1, 0.02), M.glass()); p1.position.set(0, 1.05, d / 2);
-    const p2 = new THREE.Mesh(new THREE.BoxGeometry(0.02, 2.1, d), M.glass()); p2.position.set(-w / 2, 1.05, 0);
-    g.add(p1, p2);
+  vanity: ({ s: [w, d] = [1.4, 0.55] }) => {
+    // floating walnut cabinet, marble top, vessel basin(s) with chrome taps, and a backlit mirror
+    const n = w > 1.9 ? 2 : 1, g = G(box(w, 0.5, d, M.walnut(), 0, 0.22, 0), box(w - 0.1, 0.2, d - 0.1, M.dark(), 0, 0, 0), box(w + 0.04, 0.04, d + 0.02, M.stone(), 0, 0.72, 0),
+      box(w - 0.16, 0.012, 0.012, M.brass(), 0, 0.5, d / 2 + 0.006), box(w - 0.16, 0.012, 0.012, M.brass(), 0, 0.34, d / 2 + 0.006));
+    for (let k = 0; k < n; k++) {
+      const x = n === 1 ? 0 : (k ? 1 : -1) * w * 0.25;
+      g.add(cyl(0.2, 0.15, 0.13, CER, x, 0.76, 0.03, 24), cyl(0.014, 0.014, 0.22, CHROME, x, 0.76, -d / 2 + 0.09, 10), box(0.02, 0.02, 0.13, CHROME, x - 0.01, 0.96, -d / 2 + 0.1));
+    }
+    const mw = n === 1 ? w * 0.78 : w * 0.42;
+    for (let k = 0; k < n; k++) { const x = n === 1 ? 0 : (k ? 1 : -1) * w * 0.25; g.add(box(mw + 0.05, 1.0, 0.012, lampMat, x, 1.0, -d / 2 + 0.012), box(mw, 0.94, 0.03, M.mirror(), x, 1.03, -d / 2 + 0.03)); }
     return g;
   },
-  tub: ({ s: [w, d] = [1.8, 0.85] }) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(d / 2 - 0.02, w - d, 6, 16), M.stone()); m.rotation.z = Math.PI / 2; m.scale.set(1, 1, 1); m.position.y = 0.3; m.castShadow = true; return G(m); },
+  toilet: () => G(box(0.34, 0.2, 0.44, CER, 0, 0, 0.05), box(0.4, 0.22, 0.54, CER, 0, 0.2, 0.03), box(0.4, 0.025, 0.5, CER, 0, 0.42, 0.04), box(0.36, 0.02, 0.44, CER, 0, 0.445, 0.04),
+    box(0.4, 0.42, 0.17, CER, 0, 0.42, -0.2), box(0.42, 0.03, 0.19, CER, 0, 0.84, -0.2), box(0.13, 0.018, 0.07, CHROME, 0, 0.87, -0.2), box(0.2, 0.012, 0.3, M.linen(), 0, 0.0, 0.02)),
+  shower: ({ s: [w, d] = [1.2, 1.2] }) => {
+    // tiled tray, marble back wall, frameless glass door and sides, rain head, hand shower, thermostat and a bench
+    const g = G(box(w, 0.04, d, M.stone(), 0, 0, 0), box(w - 0.02, 2.3, 0.025, M.stone(), 0, 0.04, -d / 2 + 0.012), cyl(0.05, 0.05, 0.012, CHROME, 0, 0.04, 0.05, 16));
+    const gl = (bw, bh, bd, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), M.glass()); m.position.set(x, y, z); return m; };
+    g.add(gl(w, 2.05, 0.012, 0, 1.07, d / 2), gl(0.012, 2.05, d, -w / 2, 1.07, 0), gl(0.012, 2.05, d, w / 2, 1.07, 0));
+    g.add(box(w, 0.02, 0.025, CHROME, 0, 2.09, d / 2), box(0.025, 0.02, d, CHROME, -w / 2, 2.09, 0), box(0.025, 0.02, d, CHROME, w / 2, 2.09, 0), box(0.018, 0.42, 0.03, CHROME, w * 0.3, 0.8, d / 2 + 0.03));
+    g.add(cyl(0.16, 0.16, 0.015, CHROME, 0, 2.1, -d / 2 + 0.34, 20), box(0.02, 0.02, 0.32, CHROME, 0, 2.12, -d / 2 + 0.17), box(0.02, 0.9, 0.02, CHROME, -w * 0.28, 0.9, -d / 2 + 0.05), cyl(0.05, 0.05, 0.04, CHROME, w * 0.2, 1.1, -d / 2 + 0.05, 14).rotateX(Math.PI / 2),
+      box(w * 0.34, 0.3, 0.018, M.dark(), w * 0.27, 1.25, -d / 2 + 0.02), box(w - 0.1, 0.05, 0.3, M.stone(), 0, 0.42, -d / 2 + 0.17));
+    return g;
+  },
+  tub: ({ s: [w, d] = [1.8, 0.85] }) => {
+    // freestanding oval bath: glossy shell, recessed water-line basin, floor-mounted tap
+    const shell = new THREE.Mesh(new THREE.CapsuleGeometry(d / 2 - 0.02, w - d, 8, 28), CER); shell.rotation.z = Math.PI / 2; shell.position.y = 0.3; shell.scale.set(1, 1, 1); shell.castShadow = true;
+    const inner = new THREE.Mesh(new THREE.CapsuleGeometry(d / 2 - 0.1, w - d - 0.1, 8, 28), new THREE.MeshStandardMaterial({ color: 0xe6edf0, roughness: 0.05 })); inner.rotation.z = Math.PI / 2; inner.position.y = 0.43; inner.scale.set(1, 0.6, 1);
+    return G(shell, inner, cyl(0.018, 0.018, 0.75, CHROME, -w / 2 - 0.14, 0, 0, 10), box(0.2, 0.02, 0.02, CHROME, -w / 2 - 0.05, 0.75, 0), box(0.5, 0.012, 0.3, M.linen(), -w / 2 - 0.5, 0, 0.15));
+  },
+  towelrail: ({ s: [w] = [0.5] }) => { const g = G(cyl(0.012, 0.012, 1.1, CHROME, -w / 2, 0.45, 0.03, 8), cyl(0.012, 0.012, 1.1, CHROME, w / 2, 0.45, 0.03, 8)); for (let k = 0; k < 7; k++) g.add(box(w, 0.016, 0.016, CHROME, 0, 0.6 + k * 0.14, 0.03)); g.add(box(w * 0.8, 0.5, 0.05, M.linen(), 0, 0.9, 0.07), box(w * 0.8, 0.3, 0.05, M.fabricAccent(), 0, 1.35, 0.07)); return g; },
   island: ({ s: [w, d] = [2.4, 1] }) => G(box(w, 0.9, d, M.walnut(), 0, 0, 0), box(w + 0.1, 0.05, d + 0.1, M.stone(), 0, 0.9, 0),
     ...[-0.7, 0, 0.7].map(x => cyl(0.18, 0.18, 0.55, M.fabricAccent(), x * (w / 2.2), 0, d / 2 + 0.45))),
   counter: ({ s: [w, d] = [3, 0.65] }) => G(box(w, 0.9, d, M.walnut(), 0, 0, 0), box(w, 0.05, d + 0.03, M.stone(), 0, 0.9, 0), box(w, 0.9, 0.35, M.walnut(), 0, 1.5, -d / 2 + 0.17)),
