@@ -177,8 +177,8 @@ export function cloudTexture() {
 export function leafTexture() {
   if (!hasDom()) return null;
   const S = 256, c = canvas(S, S), x = c.getContext('2d'), r = lcg(77);
-  for (let i = 0; i < 260; i++) {
-    const px = S * (0.08 + r() * 0.84), py = S * (0.08 + r() * 0.84), ang = r() * 6.28, len = 13 + r() * 15, wid = len * (0.36 + r() * 0.14), l = 22 + r() * 30, h = 82 + r() * 28;
+  for (let i = 0; i < 520; i++) {
+    const px = S * (0.08 + r() * 0.84), py = S * (0.08 + r() * 0.84), ang = r() * 6.28, len = 10 + r() * 14, wid = len * (0.36 + r() * 0.14), dpt = Math.hypot(px - S / 2, py - S / 2) / (S * 0.5), l = 14 + r() * 26 + dpt * 14, h = 78 + r() * 30;
     x.save(); x.translate(px, py); x.rotate(ang);
     x.fillStyle = `hsl(${h},${38 + r() * 20}%,${l}%)`; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(len * 0.5, -wid, len, 0); x.quadraticCurveTo(len * 0.5, wid, 0, 0); x.fill();
     x.strokeStyle = `hsla(${h + 12},30%,${l + 20}%,.55)`; x.lineWidth = 0.7; x.beginPath(); x.moveTo(0, 0); x.lineTo(len * 0.9, 0); x.stroke();
@@ -189,19 +189,19 @@ export function leafTexture() {
 
 /** Tree crown made of crossed foliage cards inside a lumpy ellipsoid. Normals point outward so the crown shades like a solid mass. Unit radius. */
 export function leafCrownGeometry(cards = 64, seed = 5) {
-  const r = lcg(seed), pos = [], nrm = [], uv = [], idx = [];
+  const r = lcg(seed), pos = [], nrm = [], uv = [], idx = [], col = [];
   for (let i = 0; i < cards; i++) {
     const u = r() * 2 - 1, th = r() * 6.28, rad = Math.sqrt(1 - u * u) * (0.35 + r() * 0.65) , cx = Math.cos(th) * rad * 0.95, cy = u * 0.8 + 0.05, cz = Math.sin(th) * rad * 0.95;
     const s = 0.5 + r() * 0.35, yaw = r() * 6.28, tilt = (r() - 0.5) * 1.2, cyw = Math.cos(yaw), syw = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt);
     const n = new THREE.Vector3(cx, cy * 1.2, cz).normalize(), o = pos.length / 3;
     for (const [qx, qy, qu, qv] of [[-1, -1, 0, 0], [1, -1, 1, 0], [1, 1, 1, 1], [-1, 1, 0, 1]]) {
       const lx = qx * s, ly = qy * s * ct, lz = qy * s * st; // tilted card plane
-      pos.push(cx + lx * cyw - lz * syw, cy + ly, cz + lx * syw + lz * cyw); nrm.push(n.x, n.y, n.z); uv.push(qu, qv);
+      pos.push(cx + lx * cyw - lz * syw, cy + ly, cz + lx * syw + lz * cyw); nrm.push(n.x, n.y, n.z); uv.push(qu, qv); { const sh = Math.min(1, Math.max(0.42, 0.52 + 0.5 * (cy + 0.8) / 1.6 + (r() - 0.5) * 0.1)); col.push(sh, sh, sh); }
     }
     idx.push(o, o + 1, o + 2, o, o + 2, o + 3);
   }
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
   return g;
 }
 
@@ -244,6 +244,7 @@ export function stoneFacadeTextures() {
       ox.fillStyle = 'rgb(255,24,70)'; ox.fillRect(gx, gTop, gw, gBot - gTop);
     }
   }
+  for (let k = 0; k < 90; k++) { const sx = r() * W, sy = r() * H, ln = 40 + r() * 220; const g2 = cx.createLinearGradient(0, sy, 0, sy + ln); g2.addColorStop(0, 'rgba(40,36,30,.16)'); g2.addColorStop(1, 'rgba(40,36,30,0)'); cx.fillStyle = g2; cx.fillRect(sx, sy, 1 + r() * 3, ln); } // rain staining
   grain(cx, W, H, 8, 4);
   return { map: finish(col), orm: finish(orm, { srgb: false }) };
 }

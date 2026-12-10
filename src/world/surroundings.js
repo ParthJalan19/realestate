@@ -37,6 +37,16 @@ function groundTexture(mobile) {
     if (inRiver(ix, iz, 20)) continue;
     for (let b = -h; b <= h; b += 1.6) { x.fillRect(px(ix + b - 0.35), px(iz - ROAD / 2 - 5), 0.7 * k, 3.4 * k); x.fillRect(px(ix + b - 0.35), px(iz + ROAD / 2 + 1.6), 0.7 * k, 3.4 * k); x.fillRect(px(ix - ROAD / 2 - 5), px(iz + b - 0.35), 3.4 * k, 0.7 * k); x.fillRect(px(ix + ROAD / 2 + 1.6), px(iz + b - 0.35), 3.4 * k, 0.7 * k); }
   }
+  // road wear: dark tyre tracks, solid edge lines, patched repairs and hairline cracks
+  for (let i = -N; i <= N; i++) {
+    const c0 = i * PITCH + PITCH / 2;
+    for (const off of [-4.2, -2.6, 2.6, 4.2]) { x.fillStyle = 'rgba(20,20,22,.14)'; x.fillRect(px(c0 + off - 0.55), 0, 1.1 * k, TEX); x.fillRect(0, px(c0 + off - 0.55), TEX, 1.1 * k); }
+    x.fillStyle = 'rgba(236,236,230,.7)';
+    for (const off of [-ROAD / 2 + 0.7, ROAD / 2 - 0.9]) { x.fillRect(px(c0 + off), 0, 0.16 * k, TEX); x.fillRect(0, px(c0 + off), TEX, 0.16 * k); }
+  }
+  for (let t = 0; t < 170; t++) { const i = Math.floor(rr() * (2 * N + 1)) - N, ax = rr() < 0.5, along = (rr() - 0.5) * SIZE * 0.9, lane = i * PITCH + PITCH / 2 + (rr() - 0.5) * 14; x.fillStyle = `rgba(${28 + rr() * 22},${28 + rr() * 22},${30 + rr() * 22},${0.18 + rr() * 0.2})`; const w2 = (1.5 + rr() * 5) * k, h2 = (1 + rr() * 3) * k; if (ax) x.fillRect(px(along), px(lane), w2, h2); else x.fillRect(px(lane), px(along), h2, w2); }
+  x.strokeStyle = 'rgba(15,15,16,.3)'; x.lineWidth = Math.max(0.6, 0.05 * k);
+  for (let t = 0; t < 420; t++) { const i = Math.floor(rr() * (2 * N + 1)) - N, lane = i * PITCH + PITCH / 2 + (rr() - 0.5) * 16, a0 = (rr() - 0.5) * SIZE * 0.9; x.beginPath(); let cx2 = px(lane), cz2 = px(a0); x.moveTo(cx2, cz2); for (let q = 0; q < 5; q++) { cx2 += (rr() - 0.5) * 3 * k; cz2 += (rr() - 0.3) * 5 * k; x.lineTo(cx2, cz2); } x.stroke(); }
   const img = x.getImageData(0, 0, TEX, TEX), d = img.data; // asphalt / concrete grain
   for (let q = 0; q < d.length; q += 4) { const n = (rr() - 0.5) * 16; d[q] += n; d[q + 1] += n; d[q + 2] += n; }
   x.putImageData(img, 0, 0);
@@ -125,8 +135,8 @@ export function buildSurroundings({ mobile = false } = {}) {
   meshes.flat().forEach(im => { if (im.instanceColor) im.instanceColor.needsUpdate = true; im.instanceMatrix.needsUpdate = true; });
 
   // trees: lining the streets, filling parks, dressing the plaza
-  const crownG = leafCrownGeometry(mobile ? 36 : 64), trunkG = new THREE.CylinderGeometry(0.18, 0.28, 1, 6); trunkG.translate(0, 0.5, 0);
-  const MAXT = mobile ? 1100 : 2600, crowns = new THREE.InstancedMesh(crownG, new THREE.MeshStandardMaterial({ map: leafTexture(), color: 0xffffff, roughness: 0.85, alphaTest: 0.5, alphaToCoverage: !mobile, side: THREE.DoubleSide }), MAXT), trunks = new THREE.InstancedMesh(trunkG, new THREE.MeshStandardMaterial({ color: 0x4a3d31, roughness: 1 }), MAXT);
+  const crownG = leafCrownGeometry(mobile ? 40 : 120), trunkG = new THREE.CylinderGeometry(0.18, 0.28, 1, 6); trunkG.translate(0, 0.5, 0);
+  const MAXT = mobile ? 1100 : 2600, crowns = new THREE.InstancedMesh(crownG, new THREE.MeshStandardMaterial({ map: leafTexture(), color: 0xffffff, roughness: 0.85, alphaTest: 0.5, alphaToCoverage: !mobile, side: THREE.DoubleSide, vertexColors: true }), MAXT), trunks = new THREE.InstancedMesh(trunkG, new THREE.MeshStandardMaterial({ color: 0x4a3d31, roughness: 1 }), MAXT);
   let tc = 0;
   const tree = (x, z, s) => {
     if (tc >= MAXT || inRiver(x, z, 12)) return; const th = 2.2 * s, r = 2.6 * s;
