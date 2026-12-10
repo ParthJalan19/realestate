@@ -273,3 +273,22 @@ body[data-act="zone"] #btn-ext{bottom:auto;top:100px}
 .zcard span{left:8px!important;right:8px!important;bottom:8px!important;font-size:14px!important}
 .zcard span small{font-size:8.5px!important;letter-spacing:.1em!important;margin-top:3px!important}
 @media (max-width:900px){.ov-zone{width:calc(100vw - 24px - 84px)!important;left:12px!important;bottom:12px!important}.zcard{flex-basis:104px!important}}
+
+/* ---- phones: the room card becomes a slim control strip so the room stays visible ---- */
+@media (max-width:640px){
+  body[data-act="inside"] .inside-card{display:grid!important;grid-template-columns:1fr auto auto;gap:6px 6px;align-items:center;left:10px!important;right:10px!important;bottom:max(62px,calc(env(safe-area-inset-bottom) + 54px))!important;padding:10px 12px!important;border-radius:18px!important;min-width:0}
+  body[data-act="inside"] .inside-card .eyebrow{display:none}
+  body[data-act="inside"] .inside-card h2{grid-column:1;grid-row:1;font-size:19px!important;margin:0;line-height:1.1;cursor:pointer}
+  body[data-act="inside"] .inside-card h2::after{content:" ⌄";font-size:13px;color:var(--brass)}
+  body[data-act="inside"] .inside-card .row{display:contents}
+  body[data-act="inside"] #btn-prev{grid-column:2;grid-row:1}
+  body[data-act="inside"] #btn-next{grid-column:3;grid-row:1}
+  body[data-act="inside"] #btn-photo{grid-column:1;grid-row:2;padding:7px 10px;font-size:12px}
+  body[data-act="inside"] #btn-render{grid-column:2/4;grid-row:2;margin:0!important;width:auto!important;padding:7px 10px;font-size:12px}
+  body[data-act="inside"] #light-picker{grid-column:1/-1;grid-row:3;margin:0;width:100%;justify-content:space-between;padding:3px 6px}
+  body[data-act="inside"] #light-picker button{padding:4px 8px;font-size:11px}
+  body[data-act="inside"] .inside-card .chip{padding:7px 12px;min-height:0}
+  body[data-act="inside"] .inside-card.mini #btn-photo,body[data-act="inside"] .inside-card.mini #btn-render,body[data-act="inside"] .inside-card.mini #light-picker{display:none!important}
+  body[data-act="inside"] .inside-card.mini h2::after{content:" ⌃"}
+  body[data-act="inside"] .drag-hint.bottom{display:none}
+}

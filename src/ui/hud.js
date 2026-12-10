@@ -124,4 +124,6 @@ export function initHud({ onZonePicked }) {
     const dot = $('mm-dot'); if (dot) { dot.setAttribute('cx', r.center.x); dot.setAttribute('cy', r.center.z); }
     if (s.act === 'inside') history.replaceState(null, '', buildHash({ floor: s.floor, zone: s.zone, room: s.room }));
   });
+  // phones: tap the room name to fold the controls away and see the whole room
+  { const card = document.querySelector('.inside-card'), nm = $('room-name'); if (card && nm) nm.addEventListener('click', () => { if (window.matchMedia('(max-width:640px)').matches) card.classList.toggle('mini'); }); }
 }
