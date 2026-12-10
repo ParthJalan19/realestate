@@ -1,4 +1,4 @@
-const state = { floor: 10, theme: 'ivory', wall: null, glass: 'blue', spin: false, light: 'warm', time: 'day', zone: 'signature', room: null, act: 'hero', photo: false, render: true, ext: true, hoverZone: null };
+const state = { floor: 10, theme: 'ivory', wall: null, glass: 'blue', spin: false, light: 'warm', time: 'day', zone: 'signature', room: null, act: 'hero', photo: false, render: false, ext: false, hoverZone: null };
 const subs = new Set();
 export const store = {
   get: () => state,
