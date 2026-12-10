@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Northern Hills Residences | 71-storey tower, explored in 3D</title>
+  <meta name="description" content="Explore Northern Hills Residences in real-time 3D: turn the 71-storey tower through 360°, open a 3D floor plan and walk through every residence." />
+  <meta name="theme-color" content="#f6f2ea" />
+  <meta property="og:title" content="Northern Hills Residences | Explore the tower in 3D" />
+  <meta property="og:description" content="A 71-storey tower. Turn it, open it, walk through it." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/img/t-front.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ApartmentComplex","name":"Northern Hills Residences","description":"71-storey residential tower with Signature, Grand, Sky and Crown residences."}</script>
+</head>
+<body data-act="hero">
+  <canvas id="stage" aria-label="Interactive 3D view of Northern Hills Residences" role="img"></canvas>
+  <div id="veil" aria-hidden="true"></div>
+  <div id="loading" role="status"><div class="spin"></div><span>Preparing the tower</span></div>
+
+  <header class="top">
+    <a class="brand" href="#" aria-label="Northern Hills Residences, back to top"><span class="mark">N</span><span><b>NORTHERN HILLS</b><i>RESIDENCES</i></span></a>
+    <nav aria-label="Primary">
+      <button data-go="orbit">Tower</button>
+      <button data-go="zone">Residences</button>
+      <button data-go="finale" class="cta">Enquire</button>
+    </nav>
+  </header>
+
+  <aside class="progress" aria-hidden="true"><i id="progress-bar"></i></aside>
+  <div id="live" class="sr" aria-live="polite"></div>
+
+  <!-- fixed overlays shown per act -->
+  <section class="ov" data-for="hero">
+    <p class="eyebrow">71 storeys · Northern Hills</p>
+    <h1>Rise above<br /><em>the ordinary.</em></h1>
+    <p class="lede">Scroll to travel up the tower, then step inside every residence, in 3D.</p>
+    <div class="cue"><span></span>Scroll</div>
+  </section>
+
+  <section class="ov ov-right" data-for="orbit">
+    <p class="eyebrow">360° tower</p>
+    <h2>Turn the tower.</h2>
+    <p class="lede">Drag to orbit, or keep scrolling. Hover any floor and click it to step inside.</p>
+    <div class="drag-hint"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Drag to orbit</div>
+  </section>
+
+  <div id="floor-picker" role="group" aria-label="Select floor">
+    <button id="fl-up" class="chip" aria-label="Next floor up">▲</button>
+    <input id="fl-range" type="range" min="0" max="71" step="1" value="10" aria-label="Floor number" />
+    <button id="fl-down" class="chip" aria-label="Next floor down">▼</button>
+    <output id="fl-out" aria-live="polite"><b>10</b><small>Signature</small></output>
+  </div>
+
+  <div id="theme-picker" role="group" aria-label="Finishes and time of day">
+    <div id="swatches"></div>
+    <button id="wall-btn" class="chip" aria-haspopup="true" aria-expanded="false">Walls</button>
+    <button id="glass-btn" class="chip" aria-haspopup="true" aria-expanded="false">Glass</button>
+    <span class="sep"></span>
+    <div id="times"><button data-time="day">Day</button><button data-time="golden">Golden</button><button data-time="dusk">Dusk</button></div>
+  </div>
+
+  <div id="glass-pop" role="group" aria-label="Tower glass colour" hidden>
+    <p>Tower glass colour</p>
+    <div id="glass-swatches"></div>
+  </div>
+
+  <div id="wall-pop" role="group" aria-label="Wall colour for the whole home" hidden>
+    <p>Wall colour · whole home</p>
+    <div id="wall-swatches"></div>
+  </div>
+
+  <div id="zone-labels" aria-label="Tower zones"></div>
+
+  <section class="ov ov-zone" data-for="zone">
+    <p class="eyebrow">Choose your residence</p>
+    <h2>Five worlds, one tower.</h2>
+    <div id="zone-cards" role="list"></div>
+  </section>
+
+  <section class="ov ov-plan" data-for="plan">
+    <p class="eyebrow" id="plan-zone">Residence</p>
+    <h2 id="plan-title">3D floor plan</h2>
+    <p class="lede" id="plan-note"></p>
+    <div id="room-list" role="list"></div>
+    <div class="drag-hint">Drag to rotate · Click a room to step inside</div>
+  </section>
+  <div id="room-tags"></div>
+
+  <section class="ov ov-inside" data-for="inside">
+    <div class="inside-top">
+      <button id="btn-plan" class="chip">← 3D plan</button>
+      <span class="chip ghost" id="room-count">1 / 1</span>
+      <button id="btn-spin" class="chip" aria-pressed="false">↻ Spin 360°</button>
+    </div>
+    <div id="compass" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/><g id="compass-rose"><path d="M32 6 L37 32 L32 28 L27 32Z"/><path d="M32 58 L37 32 L32 36 L27 32Z" class="s"/><text x="32" y="17" text-anchor="middle">N</text></g></svg><output id="compass-deg">0°</output></div>
+    <div class="inside-card">
+      <p class="eyebrow" id="room-zone"></p>
+      <h2 id="room-name">Room</h2>
+      <div class="row">
+        <button id="btn-prev" class="chip" aria-label="Previous room">←</button>
+        <button id="btn-photo" class="chip solid">Photo view</button>
+        <button id="btn-next" class="chip" aria-label="Next room">→</button>
+      </div>
+      <button id="btn-render" class="chip" aria-pressed="false" hidden style="margin-top:10px;width:100%">Renders</button>
+      <div id="light-picker" role="group" aria-label="Room lighting"><span>Lights</span><button data-light="off">Off</button><button data-light="warm">Warm</button><button data-light="neutral">Day</button><button data-light="cool">Cool</button></div>
+
+    </div>
+    <div class="minimap" id="minimap" aria-label="Room map"></div>
+    <div class="drag-hint bottom">Drag to look around 360° · Scroll to walk</div>
+  </section>
+
+  <div id="ext-bg" aria-hidden="true"><img id="ext-a" alt="" /><img id="ext-b" alt="" /></div>
+  <button id="btn-ext" class="chip" aria-pressed="false">Renders</button>
+  <div id="render-bg" aria-hidden="true"><img id="render-a" alt="" /><img id="render-b" alt="" /></div>
+  <div id="render-thumbs" aria-label="Renders of this room"></div>
+
+  <div id="photo" role="dialog" aria-modal="true" aria-label="Photo view" aria-hidden="true">
+    <img id="photo-a" alt="" /><img id="photo-b" alt="" />
+    <div class="photo-bar"><div id="photo-thumbs"></div><button id="photo-close" class="chip solid">Back to 3D</button></div>
+  </div>
+
+  <!-- scroll spacers: height drives each act -->
+  <main id="scroll">
+    <div class="act" data-act="hero"></div>
+    <div class="act" data-act="orbit"></div>
+    <div class="act" data-act="zone"></div>
+    <div class="act" data-act="plan"></div>
+    <div class="act" data-act="inside"></div>
+    <div class="act finale" data-act="finale">
+      <section class="finale-inner" id="finale">
+        <p class="eyebrow">Compare</p>
+        <h2>Find your height.</h2>
+        <div class="compare" id="compare"></div>
+        <div class="enquire">
+          <div>
+            <p class="eyebrow">Enquire</p>
+            <h2>Walk through it<br />in person.</h2>
+            <p class="lede">Leave your details and our sales team will arrange a private viewing and send the floor plans for your chosen residence.</p>
+          </div>
+          <form id="enquiry" name="enquiry" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="enquiry" />
+            <p class="hp"><label>Leave empty <input name="bot-field" /></label></p>
+            <label>Full name<input name="name" required autocomplete="name" /></label>
+            <label>Phone<input name="phone" type="tel" required autocomplete="tel" /></label>
+            <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+            <label>Interested in
+              <select name="interest" id="interest">
+                <option value="signature">Signature Residences (01–30)</option>
+                <option value="grand">Grand Residences (31–40)</option>
+                <option value="sky">Sky Residences (41–60)</option>
+                <option value="crown">Crown Penthouses (61–71)</option>
+              </select>
+            </label>
+            <label>Message<textarea name="message" rows="3"></textarea></label>
+            <button class="chip solid big" type="submit">Request a viewing</button>
+            <p id="form-status" class="status" role="status"></p>
+          </form>
+        </div>
+        <footer>© Northern Hills Residences. Images and 3D views are artist's impressions and are indicative only.</footer>
+      </section>
+    </div>
+  </main>
+
+  <noscript><p style="padding:2rem">This experience needs JavaScript and WebGL.</p></noscript>
+  <section id="fallback" hidden>
+    <h1>Northern Hills Residences</h1>
+    <p>Your browser can't run the 3D tour, so here is a gallery of the tower and residences.</p>
+    <div class="fb-grid" id="fb-grid"></div>
+  </section>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,965 @@
+{
+ "id": "sky",
+ "name": "Sky Residence",
+ "entry": "elevator-lobby",
+ "elevation": 190,
+ "rooms": [
+  {
+   "id": "balcony",
+   "name": "Curved Private Balcony",
+   "rect": [
+    0.0,
+    0.0,
+    6.111,
+    16.111
+   ],
+   "floor": "deck",
+   "outdoor": true,
+   "glazed": true,
+   "photos": [
+    "k-balc",
+    "k-balc2"
+   ],
+   "eye": [
+    1.389,
+    14.722
+   ],
+   "look": 10
+  },
+  {
+   "id": "grand-living",
+   "name": "Grand Living Room",
+   "rect": [
+    6.111,
+    0.0,
+    12.222,
+    16.111
+   ],
+   "floor": "marble",
+   "windows": true,
+   "photos": [
+    "k-living",
+    "k-living2"
+   ],
+   "eye": [
+    17.222,
+    15.278
+   ],
+   "look": 300
+  },
+  {
+   "id": "formal-dining",
+   "name": "Formal Dining",
+   "rect": [
+    18.333,
+    0.0,
+    3.889,
+    8.056
+   ],
+   "floor": "marble",
+   "windows": true,
+   "photos": [
+    "k-dining"
+   ],
+   "eye": [
+    19.23,
+    4.17
+   ],
+   "look": 82
+  },
+  {
+   "id": "foyer",
+   "name": "Grand Foyer",
+   "rect": [
+    18.333,
+    8.056,
+    3.889,
+    8.611
+   ],
+   "floor": "marble",
+   "photos": [
+    "k-foyer"
+   ],
+   "eye": [
+    19.23,
+    12.5
+   ],
+   "look": 82
+  },
+  {
+   "id": "chefs-kitchen",
+   "name": "Chef's Kitchen",
+   "rect": [
+    22.222,
+    0.0,
+    9.444,
+    7.5
+   ],
+   "floor": "marble",
+   "windows": true,
+   "photos": [
+    "k-kitchen"
+   ],
+   "eye": [
+    22.778,
+    6.944
+   ],
+   "look": 45
+  },
+  {
+   "id": "pantry",
+   "name": "Service Pantry",
+   "rect": [
+    22.222,
+    7.5,
+    6.111,
+    2.222
+   ],
+   "floor": "marble",
+   "photos": [
+    "k-pantry"
+   ],
+   "eye": [
+    25.0,
+    8.4
+   ],
+   "look": 127
+  },
+  {
+   "id": "elevator-lobby",
+   "name": "Elevator Lobby",
+   "rect": [
+    22.222,
+    9.722,
+    6.111,
+    6.944
+   ],
+   "floor": "marble",
+   "photos": [
+    "k-foyer"
+   ],
+   "eye": [
+    23.12,
+    13.06
+   ],
+   "look": 94
+  },
+  {
+   "id": "core",
+   "name": "Service Core",
+   "rect": [
+    28.333,
+    7.5,
+    8.889,
+    9.167
+   ],
+   "floor": "marble",
+   "solid": true
+  },
+  {
+   "id": "back-of-house",
+   "name": "Back of House",
+   "rect": [
+    31.667,
+    0.0,
+    9.444,
+    7.5
+   ],
+   "floor": "tile",
+   "windows": true,
+   "eye": [
+    32.57,
+    2.5
+   ],
+   "look": 108
+  },
+  {
+   "id": "master-bedroom",
+   "name": "Master Bedroom",
+   "rect": [
+    41.111,
+    0.0,
+    6.667,
+    7.5
+   ],
+   "floor": "oak",
+   "windows": true,
+   "photos": [
+    "k-master"
+   ],
+   "eye": [
+    41.944,
+    6.667
+   ],
+   "look": 30
+  },
+  {
+   "id": "wardrobe",
+   "name": "Walk-in Wardrobe",
+   "rect": [
+    37.222,
+    7.5,
+    4.722,
+    9.167
+   ],
+   "floor": "oak",
+   "photos": [
+    "k-wardrobe"
+   ],
+   "eye": [
+    41.5,
+    8.4
+   ],
+   "look": 207
+  },
+  {
+   "id": "master-spa",
+   "name": "Master Spa Suite",
+   "rect": [
+    41.944,
+    7.5,
+    5.833,
+    9.167
+   ],
+   "floor": "tile",
+   "windows": true,
+   "photos": [
+    "k-spa"
+   ],
+   "eye": [
+    42.778,
+    15.833
+   ],
+   "look": 40
+  },
+  {
+   "id": "gallery",
+   "name": "Gallery",
+   "rect": [
+    6.111,
+    16.667,
+    41.667,
+    2.222
+   ],
+   "floor": "marble",
+   "eye": [
+    7.778,
+    17.778
+   ],
+   "look": 90
+  },
+  {
+   "id": "guest-suite-1",
+   "name": "Guest Suite 1",
+   "rect": [
+    6.111,
+    18.889,
+    7.778,
+    6.389
+   ],
+   "floor": "oak",
+   "windows": true,
+   "photos": [
+    "k-guest",
+    "k-guest2"
+   ],
+   "eye": [
+    7.222,
+    19.444
+   ],
+   "look": 130
+  },
+  {
+   "id": "bath-a",
+   "name": "Guest Bath",
+   "rect": [
+    13.889,
+    18.889,
+    4.444,
+    6.389
+   ],
+   "floor": "tile",
+   "eye": [
+    16.11,
+    19.79
+   ],
+   "look": 180
+  },
+  {
+   "id": "guest-suite-2",
+   "name": "Guest Suite 2",
+   "rect": [
+    18.333,
+    18.889,
+    5.0,
+    6.389
+   ],
+   "floor": "oak",
+   "windows": true,
+   "photos": [
+    "k-guest3"
+   ],
+   "eye": [
+    20.83,
+    19.79
+   ],
+   "look": 180
+  },
+  {
+   "id": "closet",
+   "name": "Walk-in Closet",
+   "rect": [
+    23.333,
+    18.889,
+    5.0,
+    6.389
+   ],
+   "floor": "oak",
+   "eye": [
+    25.83,
+    19.79
+   ],
+   "look": 180
+  },
+  {
+   "id": "bath-b",
+   "name": "Bath",
+   "rect": [
+    28.333,
+    18.889,
+    3.611,
+    6.389
+   ],
+   "floor": "tile",
+   "eye": [
+    30.11,
+    19.79
+   ],
+   "look": 179
+  },
+  {
+   "id": "study-library",
+   "name": "Study / Library",
+   "rect": [
+    31.944,
+    18.889,
+    5.556,
+    6.389
+   ],
+   "floor": "oak",
+   "windows": true,
+   "photos": [
+    "k-library"
+   ],
+   "eye": [
+    34.72,
+    19.79
+   ],
+   "look": 180
+  },
+  {
+   "id": "bath-c",
+   "name": "Guest Bath 2",
+   "rect": [
+    37.5,
+    18.889,
+    4.722,
+    6.389
+   ],
+   "floor": "tile",
+   "eye": [
+    39.83,
+    19.79
+   ],
+   "look": 179
+  },
+  {
+   "id": "guest-suite-3",
+   "name": "Guest Suite 3",
+   "rect": [
+    42.222,
+    18.889,
+    5.556,
+    6.389
+   ],
+   "floor": "oak",
+   "windows": true,
+   "eye": [
+    46.667,
+    19.444
+   ],
+   "look": 210
+  }
+ ],
+ "openings": [
+  {
+   "type": "glass",
+   "at": [
+    6.111,
+    8.056
+   ],
+   "w": 11.11,
+   "rooms": [
+    "balcony",
+    "grand-living"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    18.333,
+    4.167
+   ],
+   "w": 6.67,
+   "rooms": [
+    "grand-living",
+    "formal-dining"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    18.333,
+    12.5
+   ],
+   "w": 6.11,
+   "rooms": [
+    "grand-living",
+    "foyer"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    20.278,
+    8.056
+   ],
+   "w": 2.78,
+   "rooms": [
+    "formal-dining",
+    "foyer"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    22.222,
+    3.889
+   ],
+   "w": 5.0,
+   "rooms": [
+    "formal-dining",
+    "chefs-kitchen"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    22.222,
+    13.056
+   ],
+   "w": 5.0,
+   "rooms": [
+    "foyer",
+    "elevator-lobby"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    25.0,
+    7.5
+   ],
+   "w": 2.22,
+   "rooms": [
+    "chefs-kitchen",
+    "pantry"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    25.0,
+    9.722
+   ],
+   "w": 2.22,
+   "rooms": [
+    "pantry",
+    "elevator-lobby"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    31.667,
+    2.5
+   ],
+   "w": 2.22,
+   "rooms": [
+    "chefs-kitchen",
+    "back-of-house"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    11.667,
+    16.667
+   ],
+   "w": 10.0,
+   "rooms": [
+    "grand-living",
+    "gallery"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    20.278,
+    16.667
+   ],
+   "w": 2.78,
+   "rooms": [
+    "foyer",
+    "gallery"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    25.278,
+    16.667
+   ],
+   "w": 3.89,
+   "rooms": [
+    "elevator-lobby",
+    "gallery"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    45.0,
+    7.5
+   ],
+   "w": 2.22,
+   "rooms": [
+    "master-bedroom",
+    "master-spa"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    41.5,
+    7.5
+   ],
+   "w": 1.33,
+   "rooms": [
+    "master-bedroom",
+    "wardrobe"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    41.944,
+    12.5
+   ],
+   "w": 3.33,
+   "rooms": [
+    "wardrobe",
+    "master-spa"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    45.0,
+    16.667
+   ],
+   "w": 2.22,
+   "rooms": [
+    "master-spa",
+    "gallery"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    10.0,
+    18.889
+   ],
+   "w": 2.11,
+   "rooms": [
+    "gallery",
+    "guest-suite-1"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    16.111,
+    18.889
+   ],
+   "w": 2.11,
+   "rooms": [
+    "gallery",
+    "bath-a"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    20.833,
+    18.889
+   ],
+   "w": 2.11,
+   "rooms": [
+    "gallery",
+    "guest-suite-2"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    25.833,
+    18.889
+   ],
+   "w": 2.11,
+   "rooms": [
+    "gallery",
+    "closet"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    30.111,
+    18.889
+   ],
+   "w": 2.11,
+   "rooms": [
+    "gallery",
+    "bath-b"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    34.722,
+    18.889
+   ],
+   "w": 2.11,
+   "rooms": [
+    "gallery",
+    "study-library"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    39.833,
+    18.889
+   ],
+   "w": 2.11,
+   "rooms": [
+    "gallery",
+    "bath-c"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    45.0,
+    18.889
+   ],
+   "w": 2.11,
+   "rooms": [
+    "gallery",
+    "guest-suite-3"
+   ]
+  }
+ ],
+ "furniture": [
+  {
+   "t": "rug",
+   "at": [
+    12.222,
+    8.056
+   ],
+   "s": [
+    7,
+    5
+   ]
+  },
+  {
+   "t": "sofa",
+   "at": [
+    12.222,
+    8.056
+   ],
+   "s": [
+    3.4,
+    1.1
+   ],
+   "r": 180
+  },
+  {
+   "t": "sofa",
+   "at": [
+    15.556,
+    3.889
+   ],
+   "s": [
+    3,
+    1
+   ]
+  },
+  {
+   "t": "coffee",
+   "at": [
+    12.222,
+    5.833
+   ],
+   "s": [
+    1.8,
+    1.2
+   ]
+  },
+  {
+   "t": "armchair",
+   "at": [
+    8.333,
+    9.167
+   ],
+   "r": 90
+  },
+  {
+   "t": "table",
+   "at": [
+    20.278,
+    4.167
+   ],
+   "s": [
+    3,
+    1.1
+   ],
+   "r": 90,
+   "chairs": 8
+  },
+  {
+   "t": "table",
+   "at": [
+    20.278,
+    12.5
+   ],
+   "s": [
+    2.4,
+    1
+   ],
+   "r": 90,
+   "chairs": 6
+  },
+  {
+   "t": "island",
+   "at": [
+    26.944,
+    2.5
+   ],
+   "s": [
+    3.8,
+    1.1
+   ]
+  },
+  {
+   "t": "counter",
+   "at": [
+    27.222,
+    0.278
+   ],
+   "s": [
+    8,
+    0.65
+   ]
+  },
+  {
+   "t": "fridge",
+   "at": [
+    30.833,
+    0.556
+   ]
+  },
+  {
+   "t": "bed",
+   "at": [
+    44.444,
+    2.5
+   ],
+   "s": [
+    2.1,
+    2.3
+   ]
+  },
+  {
+   "t": "tub",
+   "at": [
+    45.0,
+    9.722
+   ],
+   "s": [
+    2,
+    0.9
+   ],
+   "r": 90
+  },
+  {
+   "t": "wardrobe",
+   "at": [
+    37.778,
+    9.722
+   ],
+   "s": [
+    5,
+    0.55
+   ],
+   "r": 90
+  },
+  {
+   "t": "vanity",
+   "at": [
+    46.667,
+    15.278
+   ],
+   "s": [
+    1.6,
+    0.55
+   ],
+   "r": 180
+  },
+  {
+   "t": "bed",
+   "at": [
+    10.0,
+    23.056
+   ],
+   "s": [
+    1.9,
+    2.1
+   ],
+   "r": 180
+  },
+  {
+   "t": "bed",
+   "at": [
+    20.556,
+    23.056
+   ],
+   "s": [
+    1.8,
+    2.0
+   ],
+   "r": 180
+  },
+  {
+   "t": "desk",
+   "at": [
+    34.722,
+    23.611
+   ],
+   "s": [
+    1.6,
+    0.7
+   ],
+   "r": 180
+  },
+  {
+   "t": "shelf",
+   "at": [
+    34.722,
+    19.167
+   ],
+   "s": [
+    2.2,
+    0.35
+   ]
+  },
+  {
+   "t": "bed",
+   "at": [
+    45.0,
+    23.056
+   ],
+   "s": [
+    1.8,
+    2.0
+   ],
+   "r": 180
+  },
+  {
+   "t": "plant",
+   "at": [
+    1.389,
+    0.833
+   ]
+  },
+  {
+   "t": "plant",
+   "at": [
+    1.389,
+    15.278
+   ]
+  },
+  {
+   "t": "lounger",
+   "at": [
+    2.778,
+    8.056
+   ],
+   "s": [
+    0.7,
+    1.9
+   ],
+   "r": 90
+  },
+  {
+   "t": "lift",
+   "at": [
+    25.278,
+    10.278
+   ],
+   "s": [
+    2,
+    0.2
+   ]
+  },
+  {
+   "t": "vanity",
+   "at": [
+    46.667,
+    9.167
+   ],
+   "s": [
+    1.4,
+    0.55
+   ]
+  }
+ ],
+ "tour": [
+  "elevator-lobby",
+  "foyer",
+  "grand-living",
+  "formal-dining",
+  "chefs-kitchen",
+  "pantry",
+  "balcony",
+  "gallery",
+  "master-bedroom",
+  "wardrobe",
+  "master-spa",
+  "guest-suite-1",
+  "guest-suite-2",
+  "study-library",
+  "guest-suite-3"
+ ]
+}

@@ -1,0 +1,682 @@
+{
+ "id": "signature",
+ "name": "Signature Residence",
+ "entry": "entrance",
+ "elevation": 62,
+ "rooms": [
+  {
+   "id": "balcony",
+   "name": "Balcony",
+   "rect": [
+    0,
+    -2.4,
+    13.9,
+    2.4
+   ],
+   "floor": "deck",
+   "outdoor": true,
+   "glazed": true,
+   "eye": [
+    13.0,
+    -0.7
+   ],
+   "look": 270,
+   "photos": [
+    "s-balc",
+    "s-balc2",
+    "s-balc3",
+    "s-balc4"
+   ]
+  },
+  {
+   "id": "master",
+   "name": "Master Bedroom",
+   "rect": [
+    0,
+    0,
+    4.31,
+    3.03
+   ],
+   "floor": "oak",
+   "windows": true,
+   "eye": [
+    3.9,
+    0.5
+   ],
+   "look": 250,
+   "photos": [
+    "s-master"
+   ]
+  },
+  {
+   "id": "wardrobe",
+   "name": "Walk-in Wardrobe",
+   "rect": [
+    0,
+    3.03,
+    1.93,
+    3.12
+   ],
+   "floor": "oak",
+   "eye": [
+    1.0,
+    3.5
+   ],
+   "look": 180,
+   "photos": [
+    "s-dress"
+   ]
+  },
+  {
+   "id": "ensuite",
+   "name": "Ensuite",
+   "rect": [
+    1.93,
+    3.03,
+    2.38,
+    3.12
+   ],
+   "floor": "tile",
+   "eye": [
+    3.9,
+    3.4
+   ],
+   "look": 200,
+   "photos": [
+    "s-ensuite"
+   ]
+  },
+  {
+   "id": "living",
+   "name": "Living / Dining",
+   "rect": [
+    4.31,
+    0,
+    6.31,
+    3.03
+   ],
+   "floor": "marble",
+   "eye": [
+    10.2,
+    2.6
+   ],
+   "look": 290,
+   "photos": [
+    "s-living",
+    "s-living2",
+    "s-dining",
+    "s-wide"
+   ]
+  },
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "rect": [
+    4.31,
+    3.03,
+    2.88,
+    3.12
+   ],
+   "floor": "marble",
+   "eye": [
+    5.75,
+    5.6
+   ],
+   "look": 0,
+   "photos": [
+    "s-door"
+   ]
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "rect": [
+    7.19,
+    3.03,
+    3.43,
+    3.12
+   ],
+   "floor": "marble",
+   "windows": true,
+   "eye": [
+    10.3,
+    3.35
+   ],
+   "look": 225,
+   "photos": [
+    "s-kitchen",
+    "s-kitchen2"
+   ]
+  },
+  {
+   "id": "bedroom2",
+   "name": "Bedroom 2",
+   "rect": [
+    10.62,
+    0,
+    3.28,
+    3.36
+   ],
+   "floor": "oak",
+   "windows": true,
+   "eye": [
+    11.0,
+    3.0
+   ],
+   "look": 20,
+   "photos": [
+    "s-bed2"
+   ]
+  },
+  {
+   "id": "bath2",
+   "name": "Bathroom",
+   "rect": [
+    10.62,
+    3.36,
+    3.28,
+    2.79
+   ],
+   "floor": "tile",
+   "windows": true,
+   "eye": [
+    11.2,
+    3.9
+   ],
+   "look": 120,
+   "photos": [
+    "s-bath",
+    "s-bath2"
+   ]
+  }
+ ],
+ "openings": [
+  {
+   "type": "glass",
+   "at": [
+    2.15,
+    0
+   ],
+   "w": 3.4,
+   "rooms": [
+    "balcony",
+    "master"
+   ]
+  },
+  {
+   "type": "glass",
+   "at": [
+    6.7,
+    0
+   ],
+   "w": 3.6,
+   "rooms": [
+    "balcony",
+    "living"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    9.5,
+    0
+   ],
+   "w": 1.2,
+   "rooms": [
+    "balcony",
+    "living"
+   ]
+  },
+  {
+   "type": "glass",
+   "at": [
+    12.2,
+    0
+   ],
+   "w": 2.4,
+   "rooms": [
+    "balcony",
+    "bedroom2"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    4.31,
+    2.2
+   ],
+   "w": 1.0,
+   "rooms": [
+    "master",
+    "living"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    0.95,
+    3.03
+   ],
+   "w": 1.1,
+   "rooms": [
+    "master",
+    "wardrobe"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    1.93,
+    4.5
+   ],
+   "w": 1.1,
+   "rooms": [
+    "wardrobe",
+    "ensuite"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    3.4,
+    3.03
+   ],
+   "w": 0.9,
+   "rooms": [
+    "master",
+    "ensuite"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    5.75,
+    3.03
+   ],
+   "w": 2.5,
+   "rooms": [
+    "living",
+    "entrance"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    8.9,
+    3.03
+   ],
+   "w": 3.0,
+   "rooms": [
+    "living",
+    "kitchen"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    7.19,
+    4.6
+   ],
+   "w": 2.0,
+   "rooms": [
+    "entrance",
+    "kitchen"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    5.75,
+    6.15
+   ],
+   "w": 1.1,
+   "rooms": [
+    "entrance",
+    "outside"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    10.62,
+    1.9
+   ],
+   "w": 1.0,
+   "rooms": [
+    "living",
+    "bedroom2"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    11.9,
+    3.36
+   ],
+   "w": 0.9,
+   "rooms": [
+    "bedroom2",
+    "bath2"
+   ]
+  }
+ ],
+ "furniture": [
+  {
+   "t": "table",
+   "at": [
+    2.7,
+    -1.25
+   ],
+   "s": [
+    2.4,
+    0.9
+   ],
+   "chairs": 6
+  },
+  {
+   "t": "sofa",
+   "at": [
+    11.4,
+    -1.55
+   ],
+   "s": [
+    2.6,
+    0.9
+   ],
+   "r": 0
+  },
+  {
+   "t": "plant",
+   "at": [
+    0.5,
+    -0.5
+   ]
+  },
+  {
+   "t": "plant",
+   "at": [
+    13.4,
+    -0.5
+   ]
+  },
+  {
+   "t": "bed",
+   "at": [
+    1.35,
+    1.5
+   ],
+   "s": [
+    1.9,
+    2.1
+   ],
+   "r": 90
+  },
+  {
+   "t": "rug",
+   "at": [
+    2.4,
+    1.5
+   ],
+   "s": [
+    2.6,
+    2.4
+   ]
+  },
+  {
+   "t": "wardrobe",
+   "at": [
+    0.35,
+    4.6
+   ],
+   "s": [
+    2.5,
+    0.5
+   ],
+   "r": 270
+  },
+  {
+   "t": "wardrobe",
+   "at": [
+    1.6,
+    3.35
+   ],
+   "s": [
+    0.6,
+    0.4
+   ],
+   "r": 0
+  },
+  {
+   "t": "vanity",
+   "at": [
+    3.1,
+    5.85
+   ],
+   "s": [
+    1.4,
+    0.55
+   ],
+   "r": 180
+  },
+  {
+   "t": "toilet",
+   "at": [
+    2.4,
+    3.4
+   ],
+   "r": 0
+  },
+  {
+   "t": "shower",
+   "at": [
+    3.7,
+    4.9
+   ],
+   "s": [
+    1.2,
+    1.4
+   ]
+  },
+  {
+   "t": "rug",
+   "at": [
+    5.9,
+    1.4
+   ],
+   "s": [
+    3.2,
+    2.2
+   ]
+  },
+  {
+   "t": "sofa",
+   "at": [
+    5.9,
+    2.5
+   ],
+   "s": [
+    2.5,
+    0.95
+   ],
+   "r": 180
+  },
+  {
+   "t": "coffee",
+   "at": [
+    5.9,
+    1.4
+   ],
+   "s": [
+    1.2,
+    0.7
+   ]
+  },
+  {
+   "t": "armchair",
+   "at": [
+    4.9,
+    0.9
+   ],
+   "r": 90
+  },
+  {
+   "t": "armchair",
+   "at": [
+    7.0,
+    0.9
+   ],
+   "r": 270
+  },
+  {
+   "t": "tv",
+   "at": [
+    5.9,
+    0.15
+   ],
+   "s": [
+    1.8,
+    0.2
+   ]
+  },
+  {
+   "t": "table",
+   "at": [
+    9.0,
+    1.4
+   ],
+   "s": [
+    1.9,
+    0.95
+   ],
+   "chairs": 6
+  },
+  {
+   "t": "island",
+   "at": [
+    8.9,
+    4.5
+   ],
+   "s": [
+    2.2,
+    0.95
+   ]
+  },
+  {
+   "t": "counter",
+   "at": [
+    9.0,
+    5.85
+   ],
+   "s": [
+    3.2,
+    0.65
+   ],
+   "r": 180
+  },
+  {
+   "t": "fridge",
+   "at": [
+    10.2,
+    3.5
+   ],
+   "r": 180
+  },
+  {
+   "t": "console",
+   "at": [
+    5.0,
+    5.85
+   ],
+   "s": [
+    1.2,
+    0.4
+   ],
+   "r": 180
+  },
+  {
+   "t": "plant",
+   "at": [
+    7.0,
+    5.7
+   ]
+  },
+  {
+   "t": "bed",
+   "at": [
+    11.3,
+    1.05
+   ],
+   "s": [
+    1.0,
+    2.0
+   ],
+   "r": 0
+  },
+  {
+   "t": "bed",
+   "at": [
+    12.7,
+    1.05
+   ],
+   "s": [
+    1.0,
+    2.0
+   ],
+   "r": 0
+  },
+  {
+   "t": "wardrobe",
+   "at": [
+    12.0,
+    3.1
+   ],
+   "s": [
+    1.8,
+    0.5
+   ],
+   "r": 180
+  },
+  {
+   "t": "vanity",
+   "at": [
+    12.3,
+    5.85
+   ],
+   "s": [
+    1.4,
+    0.55
+   ],
+   "r": 180
+  },
+  {
+   "t": "toilet",
+   "at": [
+    13.6,
+    4.5
+   ],
+   "r": 270
+  },
+  {
+   "t": "shower",
+   "at": [
+    11.3,
+    4.5
+   ],
+   "s": [
+    1.2,
+    1.3
+   ]
+  }
+ ],
+ "tour": [
+  "entrance",
+  "living",
+  "kitchen",
+  "master",
+  "wardrobe",
+  "ensuite",
+  "bedroom2",
+  "bath2",
+  "balcony"
+ ]
+}

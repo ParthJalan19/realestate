@@ -1,0 +1,516 @@
+{
+ "id": "lobby",
+ "name": "Ground Floor Lobby (concept)",
+ "entry": "open-lobby",
+ "elevation": 0,
+ "rooms": [
+  {
+   "id": "reception",
+   "name": "Reception",
+   "rect": [
+    0.577,
+    7.115,
+    12.115,
+    9.038
+   ],
+   "floor": "marble",
+   "glazed": true,
+   "photos": [
+    "l-reception",
+    "l-reception2"
+   ],
+   "eye": [
+    1.538,
+    15.192
+   ],
+   "look": 40
+  },
+  {
+   "id": "mail-room",
+   "name": "Mail Room",
+   "rect": [
+    0.577,
+    0.385,
+    5.385,
+    6.731
+   ],
+   "floor": "tile",
+   "windows": true,
+   "photos": [
+    "l-mail"
+   ],
+   "eye": [
+    3.27,
+    6.21
+   ],
+   "look": 0
+  },
+  {
+   "id": "staff-area",
+   "name": "Staff Area",
+   "rect": [
+    5.962,
+    0.385,
+    6.731,
+    6.731
+   ],
+   "floor": "oak",
+   "windows": true,
+   "eye": [
+    9.31,
+    6.21
+   ],
+   "look": 0
+  },
+  {
+   "id": "restrooms",
+   "name": "Restrooms",
+   "rect": [
+    12.692,
+    0.192,
+    4.423,
+    7.308
+   ],
+   "floor": "marble",
+   "solid": true
+  },
+  {
+   "id": "open-lobby",
+   "name": "Open Lobby",
+   "rect": [
+    12.692,
+    7.5,
+    11.923,
+    8.654
+   ],
+   "floor": "marble",
+   "glazed": true,
+   "photos": [
+    "l-hero",
+    "l-hero2",
+    "l-entry-out"
+   ],
+   "eye": [
+    20.769,
+    15.385
+   ],
+   "look": 0
+  },
+  {
+   "id": "lobby-passage",
+   "name": "Rear Passage",
+   "rect": [
+    17.115,
+    0.192,
+    4.038,
+    7.308
+   ],
+   "floor": "marble",
+   "windows": true,
+   "eye": [
+    19.15,
+    6.6
+   ],
+   "look": 360
+  },
+  {
+   "id": "wc-store",
+   "name": "Storage & WC",
+   "rect": [
+    21.154,
+    0.192,
+    3.462,
+    7.308
+   ],
+   "floor": "marble",
+   "solid": true
+  },
+  {
+   "id": "elevators",
+   "name": "Elevators",
+   "rect": [
+    24.615,
+    0.577,
+    9.615,
+    3.846
+   ],
+   "floor": "marble",
+   "solid": true
+  },
+  {
+   "id": "lift-hall",
+   "name": "Lift Hall / Waiting Lobby",
+   "rect": [
+    24.615,
+    4.423,
+    9.615,
+    5.577
+   ],
+   "floor": "marble",
+   "photos": [
+    "l-lifthall",
+    "l-liftapp",
+    "l-liftapp2"
+   ],
+   "eye": [
+    25.385,
+    9.423
+   ],
+   "look": 60
+  },
+  {
+   "id": "stairs",
+   "name": "Stairs",
+   "rect": [
+    34.231,
+    0.192,
+    6.731,
+    7.308
+   ],
+   "floor": "stone",
+   "eye": [
+    35.13,
+    5.77
+   ],
+   "look": 52
+  },
+  {
+   "id": "store2",
+   "name": "Storage",
+   "rect": [
+    36.731,
+    7.5,
+    4.231,
+    2.5
+   ],
+   "floor": "marble",
+   "solid": true
+  },
+  {
+   "id": "residents-lounge",
+   "name": "Residents' Lounge",
+   "rect": [
+    24.615,
+    10.0,
+    16.346,
+    6.154
+   ],
+   "floor": "oak",
+   "glazed": true,
+   "photos": [
+    "l-lounge",
+    "l-lounge2"
+   ],
+   "eye": [
+    25.192,
+    10.769
+   ],
+   "look": 130
+  }
+ ],
+ "openings": [
+  {
+   "type": "door",
+   "at": [
+    20.769,
+    16.154
+   ],
+   "w": 3.46,
+   "rooms": [
+    "open-lobby",
+    "outside"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    12.692,
+    11.538
+   ],
+   "w": 5.77,
+   "rooms": [
+    "reception",
+    "open-lobby"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    3.269,
+    7.115
+   ],
+   "w": 1.92,
+   "rooms": [
+    "mail-room",
+    "reception"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    9.308,
+    7.115
+   ],
+   "w": 1.92,
+   "rooms": [
+    "staff-area",
+    "reception"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    19.154,
+    7.5
+   ],
+   "w": 3.46,
+   "rooms": [
+    "open-lobby",
+    "lobby-passage"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    19.154,
+    0.192
+   ],
+   "w": 1.92,
+   "rooms": [
+    "lobby-passage",
+    "outside"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    24.615,
+    8.846
+   ],
+   "w": 2.31,
+   "rooms": [
+    "open-lobby",
+    "lift-hall"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    29.423,
+    10.0
+   ],
+   "w": 3.85,
+   "rooms": [
+    "lift-hall",
+    "residents-lounge"
+   ]
+  },
+  {
+   "type": "door",
+   "at": [
+    34.231,
+    5.769
+   ],
+   "w": 1.54,
+   "rooms": [
+    "lift-hall",
+    "stairs"
+   ]
+  },
+  {
+   "type": "open",
+   "at": [
+    24.615,
+    13.077
+   ],
+   "w": 4.62,
+   "rooms": [
+    "open-lobby",
+    "residents-lounge"
+   ]
+  }
+ ],
+ "furniture": [
+  {
+   "t": "desk_reception",
+   "at": [
+    6.923,
+    12.308
+   ],
+   "s": [
+    5,
+    1.1
+   ]
+  },
+  {
+   "t": "armchair",
+   "at": [
+    5.769,
+    14.615
+   ]
+  },
+  {
+   "t": "armchair",
+   "at": [
+    7.692,
+    14.808
+   ]
+  },
+  {
+   "t": "armchair",
+   "at": [
+    9.615,
+    14.423
+   ]
+  },
+  {
+   "t": "plant",
+   "at": [
+    1.538,
+    7.692
+   ]
+  },
+  {
+   "t": "rug",
+   "at": [
+    29.615,
+    13.077
+   ],
+   "s": [
+    7,
+    3
+   ]
+  },
+  {
+   "t": "sofa",
+   "at": [
+    29.615,
+    15.0
+   ],
+   "s": [
+    4,
+    1
+   ],
+   "r": 180
+  },
+  {
+   "t": "sofa",
+   "at": [
+    29.615,
+    11.346
+   ],
+   "s": [
+    4,
+    1
+   ]
+  },
+  {
+   "t": "coffee",
+   "at": [
+    29.615,
+    13.077
+   ],
+   "s": [
+    2,
+    1
+   ]
+  },
+  {
+   "t": "armchair",
+   "at": [
+    38.462,
+    13.077
+   ],
+   "r": 270
+  },
+  {
+   "t": "sofa",
+   "at": [
+    39.231,
+    14.231
+   ],
+   "s": [
+    2.4,
+    0.95
+   ],
+   "r": 270
+  },
+  {
+   "t": "plant",
+   "at": [
+    40.0,
+    10.769
+   ]
+  },
+  {
+   "t": "stair",
+   "at": [
+    37.692,
+    3.846
+   ],
+   "s": [
+    1.6,
+    6
+   ]
+  },
+  {
+   "t": "lift",
+   "at": [
+    29.423,
+    5.0
+   ],
+   "s": [
+    8,
+    0.2
+   ]
+  },
+  {
+   "t": "column",
+   "at": [
+    14.615,
+    15.769
+   ]
+  },
+  {
+   "t": "column",
+   "at": [
+    23.462,
+    15.769
+   ]
+  },
+  {
+   "t": "bench",
+   "at": [
+    19.231,
+    11.538
+   ],
+   "s": [
+    2.4,
+    0.6
+   ]
+  },
+  {
+   "t": "plant",
+   "at": [
+    13.462,
+    8.077
+   ]
+  },
+  {
+   "t": "plant",
+   "at": [
+    24.231,
+    8.077
+   ]
+  }
+ ],
+ "tour": [
+  "open-lobby",
+  "reception",
+  "mail-room",
+  "lift-hall",
+  "residents-lounge",
+  "stairs",
+  "lobby-passage"
+ ]
+}
