@@ -292,3 +292,17 @@ body[data-act="zone"] #btn-ext{bottom:auto;top:100px}
   body[data-act="inside"] .inside-card.mini h2::after{content:" ⌃"}
   body[data-act="inside"] .drag-hint.bottom{display:none}
 }
+
+/* ---- plan view: numbered room badges on the plan, a tidy two-column legend on the left ---- */
+#room-list{display:grid!important;grid-template-columns:1fr 1fr;gap:6px 8px!important;margin-top:16px!important;max-width:420px;padding:10px;border-radius:18px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid rgba(0,0,0,.06);max-height:42vh;overflow-y:auto;scrollbar-width:thin}
+#room-list button{display:flex;align-items:center;gap:8px;text-align:left;border-radius:12px!important;padding:6px 8px!important;font-size:12px;line-height:1.15;background:transparent!important;border:0!important}
+#room-list button:hover{background:var(--ink)!important;color:var(--ivory)}
+#room-list b,.room-tag b{flex:0 0 auto;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--ivory);font:600 10.5px var(--sans)}
+#room-list button:hover b{background:var(--brass)}
+.ov-plan .lede{max-width:420px;font-size:14px}
+.room-tag{display:inline-flex!important;align-items:center;gap:0;padding:3px!important;border-radius:99px!important}
+.room-tag span{max-width:0;overflow:hidden;opacity:0;white-space:nowrap;transition:max-width .25s,opacity .2s,margin .25s}
+.room-tag:hover span,.room-tag.on span{max-width:200px;opacity:1;margin:0 10px 0 7px}
+.room-tag:hover b,.room-tag.on b{background:var(--brass)}
+.room-tag.on,.room-tag:hover{z-index:30}
+@media (max-width:1100px) and (min-width:641px){body .ov-plan{top:138px!important;transform:none!important}#room-list{max-height:36vh}}

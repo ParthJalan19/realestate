@@ -8,7 +8,7 @@ import { goToAct } from '../ui/scroller.js';
 /** Isometric 3D dollhouse of the selected flat. */
 export function createPlanScene() {
   const root = new THREE.Group();
-  let plate = null, lights = null, bg = null, attached = null, hl = [], tags = [];
+  let plate = null, lights = null, bg = null, attached = null, hl = [], tags = [], panelEl = null;
   const st = { dragAz: 0, vel: 0, el: 0, moved: 0, hover: null };
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
   let ctxRef = null, disposeDrag = null, last = 0, hoverRaf = false;
@@ -24,7 +24,7 @@ export function createPlanScene() {
       const r = flat.rooms[id], [x, z, w, d] = r.def.rect;
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xc9a46a, transparent: true, opacity: 0, depthWrite: false }));
       m.position.set(x + w / 2, 0.04, z + d / 2); m.userData.roomId = id; root.add(m); hl.push(m);
-      const b = document.createElement('button'); b.className = 'room-tag'; b.textContent = r.def.name; b.dataset.room = id;
+      const b = document.createElement('button'); b.className = 'room-tag'; b.innerHTML = `<b>${i + 1}</b><span>${r.def.name}</span>`; b.setAttribute('aria-label', r.def.name); b.dataset.room = id;
       b.addEventListener('click', () => enter(id));
       b.addEventListener('pointerenter', () => { st.hover = id; }); b.addEventListener('pointerleave', () => { st.hover = null; });
       host.appendChild(b); tags.push({ el: b, id, p: new THREE.Vector3(x + w / 2, 1.2, z + d / 2) });
@@ -101,10 +101,16 @@ export function createPlanScene() {
         const m = hl[i].material, on = hl[i].userData.roomId === st.hover;
         m.opacity += ((on ? 0.38 : 0) - m.opacity) * damp(12, dt || 0.016);
       }
+      const pr = (panelEl || (panelEl = document.querySelector('.ov-plan')))?.getBoundingClientRect(), lr = document.getElementById('room-list')?.getBoundingClientRect();
       for (const tg of tags) {
         const p = project(ctx.camera, tg.p.x, tg.p.y, tg.p.z, ctx.width, ctx.height);
-        if (p) tg.el.style.transform = `translate(${Math.round(p.x)}px,${Math.round(p.y)}px) translate(-50%,-50%)`;
-        tg.el.classList.toggle('on', tg.id === st.hover);
+        if (p) {
+          tg.el.style.transform = `translate(${Math.round(p.x)}px,${Math.round(p.y)}px) translate(-50%,-50%)`;
+          // keep badges off the legend panel so nothing sits on top of text
+          const hit = r => r && r.width > 0 && p.x > r.left - 14 && p.x < r.right + 14 && p.y > r.top - 14 && p.y < r.bottom + 14;
+          tg.el.style.visibility = hit(pr) || hit(lr) ? 'hidden' : '';
+        }
+        tg.el.classList.toggle('on', tg.id === st.hover || tg.el.dataset.hl === '1');
       }
     },
     unmount(ctx) {
