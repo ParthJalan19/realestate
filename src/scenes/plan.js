@@ -76,16 +76,16 @@ export function createPlanScene() {
     mount(ctx) {
       ctxRef = ctx; addEventListener('roomhl', onHl);
       if (!plate) {
-        plate = new THREE.Mesh(new THREE.CylinderGeometry(15, 15.4, 0.12, 64), new THREE.MeshStandardMaterial({ color: 0xf2ede2, roughness: 0.9 }));
+        plate = new THREE.Mesh(new THREE.CylinderGeometry(15, 15.4, 0.12, 64), new THREE.MeshStandardMaterial({ color: 0xb5ab98, roughness: 0.9 }));
         plate.receiveShadow = true; plate.scale.setScalar(1);
-        bg = skyTexture('#fbf9f4', '#f3eee3', '#e9e2d3');
-        const sun = new THREE.DirectionalLight(0xfff0dc, 2.4); sun.position.set(14, 26, 10);
+        bg = skyTexture('#f7f4ee', '#ece6da', '#e1d9c8');
+        const sun = new THREE.DirectionalLight(0xfff0dc, 3.2); sun.position.set(14, 26, 10);
         if (ctx.quality.shadows) { sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const c = sun.shadow.camera; c.left = -22; c.right = 22; c.top = 22; c.bottom = -22; c.near = 1; c.far = 80; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.05; }
-        lights = new THREE.Group(); lights.add(sun, new THREE.HemisphereLight(0xffffff, 0xe8dfcc, 1.2));
+        lights = new THREE.Group(); lights.add(sun, new THREE.HemisphereLight(0xffffff, 0xcfc4ad, 0.8));
         root.add(plate, lights);
       }
       ctx.root.add(root);
-      ctx.world.removeFromParent(); ctx.scene.backgroundIntensity = 1; ctx.scene.background = bg; ctx.scene.fog = null; ctx.scene.environment = ctx.envRoom; ctx.scene.environmentIntensity = 1; ctx.renderer.toneMappingExposure = 1.0;
+      ctx.world.removeFromParent(); ctx.scene.backgroundIntensity = 1; ctx.scene.background = bg; ctx.scene.fog = null; ctx.scene.environment = ctx.envRoom; ctx.scene.environmentIntensity = 1; ctx.renderer.toneMappingExposure = 0.9;
       ctx.camera.fov = 32; ctx.camera.near = 0.5; ctx.camera.far = 400; ctx.camera.updateProjectionMatrix();
       ctx.renderer.shadowMap.enabled = ctx.quality.shadows;
       disposeDrag = makeDrag(ctx.canvas, (dx, dy) => { st.dragAz -= dx * 0.006; st.vel = -dx * 0.006; st.el = clamp(st.el + dy * 0.003, -0.4, 0.3); st.moved += Math.abs(dx) + Math.abs(dy); });
@@ -102,8 +102,8 @@ export function createPlanScene() {
       const el = lerp(1.2, 1.0, e) + st.el;
       const half = Math.tan((ctx.camera.fov * Math.PI) / 360), asp = ctx.width / ctx.height;
       const rad = Math.hypot(st.sx || s, st.sz || s) / 2, wide = ctx.width > 900;
-      const fit = rad * 1.12 / (half * Math.min(1, asp * (wide ? 0.64 : 0.95)));
-      const rr = lerp(fit * 1.35, fit, e);
+      const fit = rad * 0.86 / (half * Math.min(1, asp * (wide ? 0.64 : 0.95)));
+      const rr = lerp(fit * 1.2, fit, e);
       orbit(ctx.camera, c.x, 0.4, c.z, rr, az, el);
       if (wide) ctx.camera.translateX(-rr * half * asp * 0.24);
       for (let i = 0; i < hl.length; i++) {

@@ -21,12 +21,13 @@ export function createPost(renderer, scene, camera) {
   const state = { aoAllowed: true, bloomAllowed: true, mode: '' };
   const interior = new Set(['plan', 'inside']);
   function tune(actId) {
-    const indoors = interior.has(actId), key = indoors ? 'in' : 'out';
+    const indoors = interior.has(actId), key = actId === 'plan' ? 'plan' : indoors ? 'in' : 'out';
     ao.enabled = state.aoAllowed && indoors; bloom.enabled = state.bloomAllowed;
     if (key !== state.mode) {
       state.mode = key;
       if (indoors) { ao.updateGtaoMaterial({ radius: 0.55, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 12, distanceFallOff: 1, screenSpaceRadius: false }); ao.blendIntensity = 1.0; bloom.strength = 0.28; bloom.threshold = 0.85; }
-      else { bloom.strength = 0.16; bloom.threshold = 0.95; }
+      if (key === 'plan') { ao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.6, thickness: 1.5, scale: 1.5, samples: 16, distanceFallOff: 1, screenSpaceRadius: false }); ao.blendIntensity = 1.0; bloom.strength = 0.05; bloom.threshold = 1.2; }
+      else if (!indoors) { bloom.strength = 0.16; bloom.threshold = 0.95; }
     }
   }
   return {

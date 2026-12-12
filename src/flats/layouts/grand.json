@@ -1,865 +1,1240 @@
 {
- "id": "grand",
- "name": "Grand Residence",
- "entry": "elevator-lobby",
- "elevation": 128,
- "rooms": [
-  {
-   "id": "balcony",
-   "name": "Wrap-around Balcony",
-   "rect": [
-    0.0,
-    0.0,
-    6.0,
-    19.2
-   ],
-   "floor": "deck",
-   "outdoor": true,
-   "glazed": true,
-   "photos": [
-    "g-balc",
-    "g-balc2",
-    "g-balc3"
-   ],
-   "eye": [
-    5.2,
-    17.2
-   ],
-   "look": 350
-  },
-  {
-   "id": "dining",
-   "name": "Formal Dining & Study Nook",
-   "rect": [
-    6.0,
-    0.0,
-    10.8,
-    6.6
-   ],
-   "floor": "oak",
-   "windows": true,
-   "photos": [
-    "g-dining",
-    "g-study-u",
-    "g-study-u2"
-   ],
-   "eye": [
-    15.8,
-    6.0
-   ],
-   "look": 300
-  },
-  {
-   "id": "living",
-   "name": "Living Area",
-   "rect": [
-    6.0,
-    6.6,
-    10.8,
-    12.2
-   ],
-   "floor": "marble",
-   "windows": true,
-   "photos": [
-    "g-living",
-    "g-living2",
-    "g-study-l",
-    "g-study-l2"
-   ],
-   "eye": [
-    15.8,
-    17.6
-   ],
-   "look": 320
-  },
-  {
-   "id": "kitchen",
-   "name": "Gourmet Kitchen",
-   "rect": [
-    16.8,
-    0.0,
-    10.8,
-    5.6
-   ],
-   "floor": "marble",
-   "windows": true,
-   "photos": [
-    "g-kitchen",
-    "g-kitchen2",
-    "g-pantry",
-    "g-pantry2"
-   ],
-   "eye": [
-    17.8,
-    5.0
-   ],
-   "look": 60
-  },
-  {
-   "id": "core",
-   "name": "Core",
-   "rect": [
-    16.8,
-    5.6,
-    9.8,
-    3.6
-   ],
-   "floor": "marble",
-   "solid": true
-  },
-  {
-   "id": "service",
-   "name": "Service",
-   "rect": [
-    16.8,
-    14.8,
-    9.0,
-    4.4
-   ],
-   "floor": "marble",
-   "solid": true
-  },
-  {
-   "id": "elevator-lobby",
-   "name": "Elevator Lobby",
-   "rect": [
-    16.8,
-    9.2,
-    10.4,
-    5.6
-   ],
-   "floor": "marble",
-   "photos": [
-    "g-entry"
-   ],
-   "eye": [
-    17.8,
-    12.0
-   ],
-   "look": 90
-  },
-  {
-   "id": "gallery",
-   "name": "Gallery",
-   "rect": [
-    27.2,
-    5.6,
-    4.0,
-    5.0
-   ],
-   "floor": "marble",
-   "eye": [
-    29.2,
-    10.0
-   ],
-   "look": 0
-  },
-  {
-   "id": "guest-ensuite",
-   "name": "Guest Ensuite",
-   "rect": [
-    27.6,
-    0.0,
-    3.6,
-    5.6
-   ],
-   "floor": "tile",
-   "windows": true,
-   "photos": [
-    "g-guestbath"
-   ],
-   "eye": [
-    29.4,
-    4.7
-   ],
-   "look": 0
-  },
-  {
-   "id": "guest-bedroom",
-   "name": "Guest Bedroom",
-   "rect": [
-    31.2,
-    -0.8,
-    5.8,
-    6.4
-   ],
-   "floor": "oak",
-   "windows": true,
-   "eye": [
-    31.8,
-    4.8
-   ],
-   "look": 30
-  },
-  {
-   "id": "guest-dressing",
-   "name": "Guest Dressing",
-   "rect": [
-    31.2,
-    5.6,
-    5.8,
-    2.4
-   ],
-   "floor": "oak",
-   "eye": [
-    32.1,
-    6.8
-   ],
-   "look": 90
-  },
-  {
-   "id": "master-suite",
-   "name": "Master Suite",
-   "rect": [
-    27.2,
-    10.6,
-    5.8,
-    8.4
-   ],
-   "floor": "oak",
-   "windows": true,
-   "eye": [
-    28.0,
-    11.4
-   ],
-   "look": 150
-  },
-  {
-   "id": "master-dressing",
-   "name": "Master Dressing",
-   "rect": [
-    33.0,
-    8.0,
-    4.8,
-    6.0
-   ],
-   "floor": "oak",
-   "eye": [
-    33.9,
-    12.4
-   ],
-   "look": 47
-  },
-  {
-   "id": "master-ensuite",
-   "name": "Master Ensuite",
-   "rect": [
-    33.0,
-    14.0,
-    4.8,
-    5.0
-   ],
-   "floor": "tile",
-   "windows": true,
-   "eye": [
-    33.6,
-    14.6
-   ],
-   "look": 140
-  }
- ],
- "openings": [
-  {
-   "type": "glass",
-   "at": [
-    6.0,
-    3.2
-   ],
-   "w": 4.8,
-   "rooms": [
-    "balcony",
-    "dining"
-   ]
-  },
-  {
-   "type": "glass",
-   "at": [
-    6.0,
-    12.8
-   ],
-   "w": 9.2,
-   "rooms": [
-    "balcony",
-    "living"
-   ]
-  },
-  {
-   "type": "open",
-   "at": [
-    16.8,
-    3.2
-   ],
-   "w": 4.4,
-   "rooms": [
-    "dining",
-    "kitchen"
-   ]
-  },
-  {
-   "type": "open",
-   "at": [
-    16.8,
-    12.0
-   ],
-   "w": 4.8,
-   "rooms": [
+  "id": "grand",
+  "name": "Grand Residence",
+  "entry": "elevator-lobby",
+  "elevation": 128,
+  "rooms": [
+    {
+      "id": "balcony",
+      "name": "Wrap-around Balcony",
+      "rect": [
+        0.0,
+        0.0,
+        6.0,
+        19.2
+      ],
+      "floor": "deck",
+      "outdoor": true,
+      "glazed": true,
+      "photos": [
+        "g-balc",
+        "g-balc2",
+        "g-balc3"
+      ],
+      "eye": [
+        5.2,
+        17.2
+      ],
+      "look": 350
+    },
+    {
+      "id": "dining",
+      "name": "Formal Dining & Study Nook",
+      "rect": [
+        6.0,
+        0.0,
+        10.8,
+        6.6
+      ],
+      "floor": "oak",
+      "windows": true,
+      "photos": [
+        "g-dining",
+        "g-study-u",
+        "g-study-u2"
+      ],
+      "eye": [
+        15.8,
+        6.0
+      ],
+      "look": 300
+    },
+    {
+      "id": "living",
+      "name": "Living Area",
+      "rect": [
+        6.0,
+        6.6,
+        10.8,
+        12.2
+      ],
+      "floor": "marble",
+      "windows": true,
+      "photos": [
+        "g-living",
+        "g-living2",
+        "g-study-l",
+        "g-study-l2"
+      ],
+      "eye": [
+        15.8,
+        17.6
+      ],
+      "look": 320
+    },
+    {
+      "id": "kitchen",
+      "name": "Gourmet Kitchen",
+      "rect": [
+        16.8,
+        0.0,
+        10.8,
+        5.6
+      ],
+      "floor": "marble",
+      "windows": true,
+      "photos": [
+        "g-kitchen",
+        "g-kitchen2",
+        "g-pantry",
+        "g-pantry2"
+      ],
+      "eye": [
+        17.8,
+        5.0
+      ],
+      "look": 60
+    },
+    {
+      "id": "core",
+      "name": "Core",
+      "rect": [
+        16.8,
+        5.6,
+        9.8,
+        3.6
+      ],
+      "floor": "marble",
+      "solid": true
+    },
+    {
+      "id": "service",
+      "name": "Service",
+      "rect": [
+        16.8,
+        14.8,
+        9.0,
+        4.4
+      ],
+      "floor": "marble",
+      "solid": true
+    },
+    {
+      "id": "elevator-lobby",
+      "name": "Elevator Lobby",
+      "rect": [
+        16.8,
+        9.2,
+        10.4,
+        5.6
+      ],
+      "floor": "marble",
+      "photos": [
+        "g-entry"
+      ],
+      "eye": [
+        17.8,
+        12.0
+      ],
+      "look": 90
+    },
+    {
+      "id": "gallery",
+      "name": "Gallery",
+      "rect": [
+        27.2,
+        5.6,
+        4.0,
+        5.0
+      ],
+      "floor": "marble",
+      "eye": [
+        29.2,
+        10.0
+      ],
+      "look": 0
+    },
+    {
+      "id": "guest-ensuite",
+      "name": "Guest Ensuite",
+      "rect": [
+        27.6,
+        0.0,
+        3.6,
+        5.6
+      ],
+      "floor": "tile",
+      "windows": true,
+      "photos": [
+        "g-guestbath"
+      ],
+      "eye": [
+        29.4,
+        4.7
+      ],
+      "look": 0
+    },
+    {
+      "id": "guest-bedroom",
+      "name": "Guest Bedroom",
+      "rect": [
+        31.2,
+        -0.8,
+        5.8,
+        6.4
+      ],
+      "floor": "oak",
+      "windows": true,
+      "eye": [
+        31.8,
+        4.8
+      ],
+      "look": 30
+    },
+    {
+      "id": "guest-dressing",
+      "name": "Guest Dressing",
+      "rect": [
+        31.2,
+        5.6,
+        5.8,
+        2.4
+      ],
+      "floor": "oak",
+      "eye": [
+        32.1,
+        6.8
+      ],
+      "look": 90
+    },
+    {
+      "id": "master-suite",
+      "name": "Master Suite",
+      "rect": [
+        27.2,
+        10.6,
+        5.8,
+        8.4
+      ],
+      "floor": "oak",
+      "windows": true,
+      "eye": [
+        28.0,
+        11.4
+      ],
+      "look": 150
+    },
+    {
+      "id": "master-dressing",
+      "name": "Master Dressing",
+      "rect": [
+        33.0,
+        8.0,
+        4.8,
+        6.0
+      ],
+      "floor": "oak",
+      "eye": [
+        33.9,
+        12.4
+      ],
+      "look": 47
+    },
+    {
+      "id": "master-ensuite",
+      "name": "Master Ensuite",
+      "rect": [
+        33.0,
+        14.0,
+        4.8,
+        5.0
+      ],
+      "floor": "tile",
+      "windows": true,
+      "eye": [
+        33.6,
+        14.6
+      ],
+      "look": 140
+    }
+  ],
+  "openings": [
+    {
+      "type": "glass",
+      "at": [
+        6.0,
+        3.2
+      ],
+      "w": 4.8,
+      "rooms": [
+        "balcony",
+        "dining"
+      ]
+    },
+    {
+      "type": "glass",
+      "at": [
+        6.0,
+        12.8
+      ],
+      "w": 9.2,
+      "rooms": [
+        "balcony",
+        "living"
+      ]
+    },
+    {
+      "type": "open",
+      "at": [
+        16.8,
+        3.2
+      ],
+      "w": 4.4,
+      "rooms": [
+        "dining",
+        "kitchen"
+      ]
+    },
+    {
+      "type": "open",
+      "at": [
+        16.8,
+        12.0
+      ],
+      "w": 4.8,
+      "rooms": [
+        "living",
+        "elevator-lobby"
+      ]
+    },
+    {
+      "type": "open",
+      "at": [
+        11.4,
+        6.6
+      ],
+      "w": 5.6,
+      "rooms": [
+        "dining",
+        "living"
+      ]
+    },
+    {
+      "type": "door",
+      "at": [
+        27.2,
+        10.0
+      ],
+      "w": 2.0,
+      "rooms": [
+        "elevator-lobby",
+        "gallery"
+      ]
+    },
+    {
+      "type": "door",
+      "at": [
+        27.2,
+        12.8
+      ],
+      "w": 2.2,
+      "rooms": [
+        "elevator-lobby",
+        "master-suite"
+      ]
+    },
+    {
+      "type": "door",
+      "at": [
+        29.4,
+        5.6
+      ],
+      "w": 2.0,
+      "rooms": [
+        "gallery",
+        "guest-ensuite"
+      ]
+    },
+    {
+      "type": "open",
+      "at": [
+        31.2,
+        6.8
+      ],
+      "w": 2.0,
+      "rooms": [
+        "gallery",
+        "guest-dressing"
+      ]
+    },
+    {
+      "type": "door",
+      "at": [
+        33.8,
+        5.6
+      ],
+      "w": 2.0,
+      "rooms": [
+        "guest-bedroom",
+        "guest-dressing"
+      ]
+    },
+    {
+      "type": "door",
+      "at": [
+        29.2,
+        10.6
+      ],
+      "w": 2.0,
+      "rooms": [
+        "gallery",
+        "master-suite"
+      ]
+    },
+    {
+      "type": "door",
+      "at": [
+        33.0,
+        12.4
+      ],
+      "w": 2.0,
+      "rooms": [
+        "master-suite",
+        "master-dressing"
+      ]
+    },
+    {
+      "type": "open",
+      "at": [
+        35.4,
+        14.0
+      ],
+      "w": 2.4,
+      "rooms": [
+        "master-dressing",
+        "master-ensuite"
+      ]
+    },
+    {
+      "type": "door",
+      "at": [
+        33.0,
+        16.4
+      ],
+      "w": 2.0,
+      "rooms": [
+        "master-suite",
+        "master-ensuite"
+      ]
+    }
+  ],
+  "furniture": [
+    {
+      "t": "rug",
+      "at": [
+        35.4,
+        11.5
+      ],
+      "s": [
+        3.4,
+        2.6
+      ]
+    },
+    {
+      "t": "dressingIsland",
+      "at": [
+        35.4,
+        11.1
+      ],
+      "s": [
+        2.0,
+        0.85
+      ]
+    },
+    {
+      "t": "ottoman",
+      "at": [
+        35.4,
+        12.55
+      ],
+      "s": [
+        1.2,
+        0.5
+      ]
+    },
+    {
+      "t": "mirror",
+      "at": [
+        33.1,
+        9.6
+      ],
+      "s": [
+        0.9,
+        0.04
+      ],
+      "r": 90
+    },
+    {
+      "t": "rug",
+      "at": [
+        11.4,
+        12.4
+      ],
+      "s": [
+        5.2,
+        3.6
+      ]
+    },
+    {
+      "t": "sofa",
+      "at": [
+        11.4,
+        15.6
+      ],
+      "s": [
+        3,
+        1
+      ],
+      "r": 180
+    },
+    {
+      "t": "sofa",
+      "at": [
+        8.2,
+        10.8
+      ],
+      "s": [
+        2.6,
+        1
+      ],
+      "r": 90
+    },
+    {
+      "t": "coffee",
+      "at": [
+        11.4,
+        12.4
+      ],
+      "s": [
+        1.4,
+        0.9
+      ]
+    },
+    {
+      "t": "armchair",
+      "at": [
+        14.2,
+        10.8
+      ],
+      "r": 270
+    },
+    {
+      "t": "tv",
+      "at": [
+        6.36,
+        12.4
+      ],
+      "s": [
+        0.2,
+        1.6
+      ],
+      "r": 90
+    },
+    {
+      "t": "table",
+      "at": [
+        11.0,
+        2.4
+      ],
+      "s": [
+        3.2,
+        1.1
+      ],
+      "chairs": 8
+    },
+    {
+      "t": "desk",
+      "at": [
+        7.8,
+        6.0
+      ],
+      "s": [
+        1.6,
+        0.7
+      ]
+    },
+    {
+      "t": "shelf",
+      "at": [
+        11.8,
+        0.32
+      ],
+      "s": [
+        3,
+        0.35
+      ],
+      "r": 180
+    },
+    {
+      "t": "island",
+      "at": [
+        22.2,
+        1.8
+      ],
+      "s": [
+        4,
+        1.1
+      ]
+    },
+    {
+      "t": "counter",
+      "at": [
+        22.2,
+        0.2
+      ],
+      "s": [
+        7,
+        0.65
+      ]
+    },
+    {
+      "t": "fridge",
+      "at": [
+        27.0,
+        0.8
+      ],
+      "r": 270
+    },
+    {
+      "t": "plant",
+      "at": [
+        17.4,
+        18.4
+      ]
+    },
+    {
+      "t": "lift",
+      "at": [
+        19.8,
+        9.4
+      ],
+      "s": [
+        1.8,
+        0.2
+      ]
+    },
+    {
+      "t": "console",
+      "at": [
+        18.2,
+        14.0
+      ],
+      "s": [
+        1.2,
+        0.4
+      ],
+      "r": 90
+    },
+    {
+      "t": "bed",
+      "at": [
+        29.0,
+        17.8
+      ],
+      "s": [
+        2.1,
+        2.3
+      ],
+      "r": 180
+    },
+    {
+      "t": "wardrobe",
+      "at": [
+        35.4,
+        9.0
+      ],
+      "s": [
+        3.5,
+        0.55
+      ],
+      "r": 180
+    },
+    {
+      "t": "bed",
+      "at": [
+        35.8,
+        1.4
+      ],
+      "s": [
+        1.9,
+        2.1
+      ]
+    },
+    {
+      "t": "wardrobe",
+      "at": [
+        34.2,
+        7.8
+      ],
+      "s": [
+        2.6,
+        0.5
+      ]
+    },
+    {
+      "t": "table",
+      "at": [
+        2.6,
+        4.8
+      ],
+      "s": [
+        2.6,
+        1
+      ],
+      "chairs": 6
+    },
+    {
+      "t": "sofa",
+      "at": [
+        1.8,
+        11.6
+      ],
+      "s": [
+        2.6,
+        0.9
+      ],
+      "r": 270
+    },
+    {
+      "t": "lounger",
+      "at": [
+        1.8,
+        16.6
+      ],
+      "s": [
+        0.7,
+        1.9
+      ]
+    },
+    {
+      "t": "plant",
+      "at": [
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "t": "plant",
+      "at": [
+        0.8,
+        18.4
+      ]
+    },
+    {
+      "t": "vanity",
+      "at": [
+        29.4,
+        1.2
+      ],
+      "s": [
+        1.2,
+        0.55
+      ]
+    },
+    {
+      "t": "vanity",
+      "at": [
+        34.0,
+        18.7
+      ],
+      "s": [
+        1.6,
+        0.55
+      ],
+      "r": 180
+    },
+    {
+      "t": "tub",
+      "at": [
+        36.2,
+        18.1
+      ],
+      "s": [
+        2.0,
+        0.9
+      ]
+    },
+    {
+      "t": "shower",
+      "at": [
+        36.99,
+        15.3
+      ],
+      "s": [
+        1.7,
+        1.6
+      ],
+      "r": 270
+    },
+    {
+      "t": "toilet",
+      "at": [
+        33.32,
+        14.9
+      ],
+      "r": 90
+    },
+    {
+      "t": "rug",
+      "at": [
+        35.0,
+        16.6
+      ],
+      "s": [
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "t": "towelrail",
+      "at": [
+        37.75,
+        17.0
+      ],
+      "s": [
+        0.5
+      ],
+      "r": 270
+    },
+    {
+      "t": "toilet",
+      "at": [
+        27.92,
+        3.2
+      ],
+      "r": 90
+    },
+    {
+      "t": "shower",
+      "at": [
+        30.39,
+        3.2
+      ],
+      "s": [
+        1.6,
+        1.4
+      ],
+      "r": 270
+    },
+    {
+      "t": "towelrail",
+      "at": [
+        27.63,
+        4.7
+      ],
+      "s": [
+        0.5
+      ],
+      "r": 90
+    },
+    {
+      "t": "rug",
+      "at": [
+        29.2,
+        4.4
+      ],
+      "s": [
+        0.8,
+        0.5
+      ]
+    },
+    {
+      "t": "rug",
+      "at": [
+        11.0,
+        2.4
+      ],
+      "s": [
+        5.0,
+        3.2
+      ]
+    },
+    {
+      "t": "console",
+      "at": [
+        7.0,
+        3.3
+      ],
+      "s": [
+        1.4,
+        0.4
+      ],
+      "r": 90
+    },
+    {
+      "t": "plant",
+      "at": [
+        15.8,
+        0.8
+      ]
+    },
+    {
+      "t": "plant",
+      "at": [
+        15.8,
+        5.8
+      ]
+    },
+    {
+      "t": "art",
+      "at": [
+        16.7,
+        3.3
+      ],
+      "s": [
+        2.0,
+        0.05
+      ],
+      "r": 90
+    },
+    {
+      "t": "bench",
+      "at": [
+        11.0,
+        6.1
+      ],
+      "s": [
+        2.4,
+        0.5
+      ]
+    },
+    {
+      "t": "armchair",
+      "at": [
+        8.6,
+        14.4
+      ],
+      "r": 90
+    },
+    {
+      "t": "ottoman",
+      "at": [
+        11.4,
+        17.3
+      ],
+      "s": [
+        1.2,
+        0.5
+      ]
+    },
+    {
+      "t": "console",
+      "at": [
+        15.4,
+        17.9
+      ],
+      "s": [
+        1.6,
+        0.4
+      ],
+      "r": 180
+    },
+    {
+      "t": "plant",
+      "at": [
+        6.9,
+        18.2
+      ]
+    },
+    {
+      "t": "plant",
+      "at": [
+        16.0,
+        7.4
+      ]
+    },
+    {
+      "t": "coffee",
+      "at": [
+        8.6,
+        12.6
+      ],
+      "s": [
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "t": "shelf",
+      "at": [
+        11.4,
+        6.9
+      ],
+      "s": [
+        3.2,
+        0.35
+      ]
+    },
+    {
+      "t": "art",
+      "at": [
+        11.4,
+        18.7
+      ],
+      "s": [
+        2.2,
+        0.05
+      ],
+      "r": 180
+    },
+    {
+      "t": "console",
+      "at": [
+        24.5,
+        14.5
+      ],
+      "s": [
+        1.6,
+        0.4
+      ],
+      "r": 180
+    },
+    {
+      "t": "bench",
+      "at": [
+        22.0,
+        11.9
+      ],
+      "s": [
+        1.8,
+        0.5
+      ],
+      "r": 90
+    },
+    {
+      "t": "plant",
+      "at": [
+        26.8,
+        9.6
+      ]
+    },
+    {
+      "t": "plant",
+      "at": [
+        17.2,
+        9.6
+      ]
+    },
+    {
+      "t": "art",
+      "at": [
+        21.5,
+        9.25
+      ],
+      "s": [
+        1.6,
+        0.05
+      ]
+    },
+    {
+      "t": "bench",
+      "at": [
+        21.6,
+        7.4
+      ],
+      "s": [
+        1.8,
+        0.5
+      ]
+    },
+    {
+      "t": "plant",
+      "at": [
+        26.2,
+        6.2
+      ]
+    },
+    {
+      "t": "counter",
+      "at": [
+        21.3,
+        18.9
+      ],
+      "s": [
+        5,
+        0.65
+      ],
+      "r": 180
+    },
+    {
+      "t": "shelf",
+      "at": [
+        25.5,
+        16.6
+      ],
+      "s": [
+        3,
+        0.35
+      ],
+      "r": 270
+    },
+    {
+      "t": "console",
+      "at": [
+        29.2,
+        10.2
+      ],
+      "s": [
+        1.6,
+        0.4
+      ],
+      "r": 180
+    },
+    {
+      "t": "art",
+      "at": [
+        29.2,
+        5.65
+      ],
+      "s": [
+        1.8,
+        0.05
+      ]
+    },
+    {
+      "t": "plant",
+      "at": [
+        30.6,
+        6.4
+      ]
+    },
+    {
+      "t": "rug",
+      "at": [
+        35.6,
+        2.3
+      ],
+      "s": [
+        3.2,
+        2.6
+      ]
+    },
+    {
+      "t": "armchair",
+      "at": [
+        32.2,
+        3.8
+      ],
+      "r": 135
+    },
+    {
+      "t": "desk",
+      "at": [
+        33.0,
+        -0.2
+      ],
+      "s": [
+        1.4,
+        0.6
+      ],
+      "r": 180
+    },
+    {
+      "t": "rug",
+      "at": [
+        29.6,
+        16.2
+      ],
+      "s": [
+        3.6,
+        3.0
+      ]
+    },
+    {
+      "t": "armchair",
+      "at": [
+        27.9,
+        12.0
+      ],
+      "r": 225
+    },
+    {
+      "t": "bench",
+      "at": [
+        29.0,
+        15.3
+      ],
+      "s": [
+        1.8,
+        0.5
+      ]
+    },
+    {
+      "t": "desk",
+      "at": [
+        31.6,
+        11.2
+      ],
+      "s": [
+        1.5,
+        0.6
+      ],
+      "r": 270
+    },
+    {
+      "t": "art",
+      "at": [
+        27.25,
+        15.0
+      ],
+      "s": [
+        1.8,
+        0.05
+      ],
+      "r": 90
+    },
+    {
+      "t": "coffee",
+      "at": [
+        2.2,
+        13.2
+      ],
+      "s": [
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "t": "armchair",
+      "at": [
+        4.2,
+        12.6
+      ],
+      "r": 90
+    },
+    {
+      "t": "lounger",
+      "at": [
+        3.0,
+        16.6
+      ],
+      "s": [
+        0.7,
+        1.9
+      ]
+    }
+  ],
+  "tour": [
+    "elevator-lobby",
     "living",
-    "elevator-lobby"
-   ]
-  },
-  {
-   "type": "open",
-   "at": [
-    11.4,
-    6.6
-   ],
-   "w": 5.6,
-   "rooms": [
     "dining",
-    "living"
-   ]
-  },
-  {
-   "type": "door",
-   "at": [
-    27.2,
-    10.0
-   ],
-   "w": 2.0,
-   "rooms": [
-    "elevator-lobby",
-    "gallery"
-   ]
-  },
-  {
-   "type": "door",
-   "at": [
-    27.2,
-    12.8
-   ],
-   "w": 2.2,
-   "rooms": [
-    "elevator-lobby",
-    "master-suite"
-   ]
-  },
-  {
-   "type": "door",
-   "at": [
-    29.4,
-    5.6
-   ],
-   "w": 2.0,
-   "rooms": [
+    "kitchen",
+    "balcony",
     "gallery",
-    "guest-ensuite"
-   ]
-  },
-  {
-   "type": "open",
-   "at": [
-    31.2,
-    6.8
-   ],
-   "w": 2.0,
-   "rooms": [
-    "gallery",
-    "guest-dressing"
-   ]
-  },
-  {
-   "type": "door",
-   "at": [
-    33.8,
-    5.6
-   ],
-   "w": 2.0,
-   "rooms": [
-    "guest-bedroom",
-    "guest-dressing"
-   ]
-  },
-  {
-   "type": "door",
-   "at": [
-    29.2,
-    10.6
-   ],
-   "w": 2.0,
-   "rooms": [
-    "gallery",
-    "master-suite"
-   ]
-  },
-  {
-   "type": "door",
-   "at": [
-    33.0,
-    12.4
-   ],
-   "w": 2.0,
-   "rooms": [
     "master-suite",
-    "master-dressing"
-   ]
-  },
-  {
-   "type": "open",
-   "at": [
-    35.4,
-    14.0
-   ],
-   "w": 2.4,
-   "rooms": [
     "master-dressing",
-    "master-ensuite"
-   ]
-  },
-  {
-   "type": "door",
-   "at": [
-    33.0,
-    16.4
-   ],
-   "w": 2.0,
-   "rooms": [
-    "master-suite",
-    "master-ensuite"
-   ]
-  }
- ],
- "furniture": [
-  {
-   "t": "rug",
-   "at": [
-    35.4,
-    11.5
-   ],
-   "s": [
-    3.4,
-    2.6
-   ]
-  },
-  {
-   "t": "dressingIsland",
-   "at": [
-    35.4,
-    11.1
-   ],
-   "s": [
-    2.0,
-    0.85
-   ]
-  },
-  {
-   "t": "ottoman",
-   "at": [
-    35.4,
-    12.55
-   ],
-   "s": [
-    1.2,
-    0.5
-   ]
-  },
-  {
-   "t": "mirror",
-   "at": [
-    33.1,
-    9.6
-   ],
-   "s": [
-    0.9,
-    0.04
-   ],
-   "r": 90
-  },
-  {
-   "t": "rug",
-   "at": [
-    11.4,
-    12.4
-   ],
-   "s": [
-    5.2,
-    3.6
-   ]
-  },
-  {
-   "t": "sofa",
-   "at": [
-    11.4,
-    15.6
-   ],
-   "s": [
-    3,
-    1
-   ],
-   "r": 180
-  },
-  {
-   "t": "sofa",
-   "at": [
-    8.2,
-    10.8
-   ],
-   "s": [
-    2.6,
-    1
-   ],
-   "r": 90
-  },
-  {
-   "t": "coffee",
-   "at": [
-    11.4,
-    12.4
-   ],
-   "s": [
-    1.4,
-    0.9
-   ]
-  },
-  {
-   "t": "armchair",
-   "at": [
-    14.2,
-    10.8
-   ],
-   "r": 270
-  },
-  {
-   "t": "tv",
-   "at": [
-    6.36,
-    12.4
-   ],
-   "s": [
-    0.2,
-    1.6
-   ],
-   "r": 90
-  },
-  {
-   "t": "table",
-   "at": [
-    11.0,
-    2.4
-   ],
-   "s": [
-    3.2,
-    1.1
-   ],
-   "chairs": 8
-  },
-  {
-   "t": "desk",
-   "at": [
-    7.8,
-    6.0
-   ],
-   "s": [
-    1.6,
-    0.7
-   ]
-  },
-  {
-   "t": "shelf",
-   "at": [
-    11.8,
-    0.32
-   ],
-   "s": [
-    3,
-    0.35
-   ],
-   "r": 180
-  },
-  {
-   "t": "island",
-   "at": [
-    22.2,
-    1.8
-   ],
-   "s": [
-    4,
-    1.1
-   ]
-  },
-  {
-   "t": "counter",
-   "at": [
-    22.2,
-    0.2
-   ],
-   "s": [
-    7,
-    0.65
-   ]
-  },
-  {
-   "t": "fridge",
-   "at": [
-    27.0,
-    0.8
-   ],
-   "r": 270
-  },
-  {
-   "t": "plant",
-   "at": [
-    17.4,
-    18.4
-   ]
-  },
-  {
-   "t": "lift",
-   "at": [
-    19.8,
-    9.4
-   ],
-   "s": [
-    1.8,
-    0.2
-   ]
-  },
-  {
-   "t": "console",
-   "at": [
-    18.2,
-    14.0
-   ],
-   "s": [
-    1.2,
-    0.4
-   ],
-   "r": 90
-  },
-  {
-   "t": "bed",
-   "at": [
-    29.0,
-    17.8
-   ],
-   "s": [
-    2.1,
-    2.3
-   ],
-   "r": 180
-  },
-  {
-   "t": "wardrobe",
-   "at": [
-    35.4,
-    9.0
-   ],
-   "s": [
-    3.5,
-    0.55
-   ],
-   "r": 180
-  },
-  {
-   "t": "bed",
-   "at": [
-    35.8,
-    1.4
-   ],
-   "s": [
-    1.9,
-    2.1
-   ]
-  },
-  {
-   "t": "wardrobe",
-   "at": [
-    34.2,
-    7.8
-   ],
-   "s": [
-    2.6,
-    0.5
-   ]
-  },
-  {
-   "t": "table",
-   "at": [
-    2.6,
-    4.8
-   ],
-   "s": [
-    2.6,
-    1
-   ],
-   "chairs": 6
-  },
-  {
-   "t": "sofa",
-   "at": [
-    1.8,
-    11.6
-   ],
-   "s": [
-    2.6,
-    0.9
-   ],
-   "r": 270
-  },
-  {
-   "t": "lounger",
-   "at": [
-    1.8,
-    16.6
-   ],
-   "s": [
-    0.7,
-    1.9
-   ]
-  },
-  {
-   "t": "plant",
-   "at": [
-    0.8,
-    0.8
-   ]
-  },
-  {
-   "t": "plant",
-   "at": [
-    0.8,
-    18.4
-   ]
-  },
-  {
-   "t": "vanity",
-   "at": [
-    29.4,
-    1.2
-   ],
-   "s": [
-    1.2,
-    0.55
-   ]
-  },
-  {
-   "t": "vanity",
-   "at": [
-    34.0,
-    18.7
-   ],
-   "s": [
-    1.6,
-    0.55
-   ],
-   "r": 180
-  },
-  {
-   "t": "tub",
-   "at": [
-    36.2,
-    18.1
-   ],
-   "s": [
-    2.0,
-    0.9
-   ]
-  },
-  {
-   "t": "shower",
-   "at": [
-    36.99,
-    15.3
-   ],
-   "s": [
-    1.7,
-    1.6
-   ],
-   "r": 270
-  },
-  {
-   "t": "toilet",
-   "at": [
-    33.32,
-    14.9
-   ],
-   "r": 90
-  },
-  {
-   "t": "rug",
-   "at": [
-    35.0,
-    16.6
-   ],
-   "s": [
-    0.9,
-    0.55
-   ]
-  },
-  {
-   "t": "towelrail",
-   "at": [
-    37.75,
-    17.0
-   ],
-   "s": [
-    0.5
-   ],
-   "r": 270
-  },
-  {
-   "t": "toilet",
-   "at": [
-    27.92,
-    3.2
-   ],
-   "r": 90
-  },
-  {
-   "t": "shower",
-   "at": [
-    30.39,
-    3.2
-   ],
-   "s": [
-    1.6,
-    1.4
-   ],
-   "r": 270
-  },
-  {
-   "t": "towelrail",
-   "at": [
-    27.63,
-    4.7
-   ],
-   "s": [
-    0.5
-   ],
-   "r": 90
-  },
-  {
-   "t": "rug",
-   "at": [
-    29.2,
-    4.4
-   ],
-   "s": [
-    0.8,
-    0.5
-   ]
-  }
- ],
- "tour": [
-  "elevator-lobby",
-  "living",
-  "dining",
-  "kitchen",
-  "balcony",
-  "gallery",
-  "master-suite",
-  "master-dressing",
-  "master-ensuite",
-  "guest-bedroom",
-  "guest-ensuite"
- ]
+    "master-ensuite",
+    "guest-bedroom",
+    "guest-ensuite"
+  ]
 }
