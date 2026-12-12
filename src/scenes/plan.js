@@ -101,10 +101,11 @@ export function createPlanScene() {
       const az = Math.PI * 0.8 + t * 0.9 + st.dragAz + Math.sin(time * 0.15) * 0.05;
       const el = lerp(1.2, 1.0, e) + st.el;
       const half = Math.tan((ctx.camera.fov * Math.PI) / 360), asp = ctx.width / ctx.height;
-      const fit = (Math.max((st.sx || s) / asp, (st.sz || s) * 0.85) * 0.5) / half * 1.55;
-      const rr = lerp(fit * 1.5, fit, e);
+      const rad = Math.hypot(st.sx || s, st.sz || s) / 2, wide = ctx.width > 900;
+      const fit = rad * 1.12 / (half * Math.min(1, asp * (wide ? 0.64 : 0.95)));
+      const rr = lerp(fit * 1.35, fit, e);
       orbit(ctx.camera, c.x, 0.4, c.z, rr, az, el);
-      if (ctx.width > 900) ctx.camera.translateX(-rr * 0.14);
+      if (wide) ctx.camera.translateX(-rr * half * asp * 0.24);
       for (let i = 0; i < hl.length; i++) {
         if (hl[i].userData.decal) continue;
         const m = hl[i].material, on = hl[i].userData.roomId === (st.hover || legendHl);

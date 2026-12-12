@@ -119,8 +119,8 @@ async function boot() {
     const y = scrollY, info = dir.update(y, now / 1000);
     if (info) {
       const { act, t } = info; let v = 0;
-      if (act.entryVeil && t < 0.1) v = Math.max(v, 1 - t / 0.1);
-      if (act.exitVeil && t > 0.9) v = Math.max(v, (t - 0.9) / 0.1);
+      if (act.entryVeil && t < 0.05) v = Math.max(v, 1 - t / 0.05);
+      if (act.exitVeil && t > 0.95) v = Math.max(v, (t - 0.95) / 0.05);
       veil.style.opacity = v.toFixed(3);
     }
     bar.style.height = `${Math.min(100, (y / Math.max(1, maxY)) * 100)}%`;
