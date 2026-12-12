@@ -43,7 +43,7 @@ export function initHud({ onZonePicked }) {
   function renderFlat(flat) {
     const list = $('room-list'); list.innerHTML = '';
     flat.tour.forEach((id, i) => {
-      const b = document.createElement('button'); b.innerHTML = `<b>${i + 1}</b><span>${flat.rooms[id].def.name}</span>`; b.setAttribute('role', 'listitem'); b.addEventListener('pointerenter', () => (document.querySelector(`.room-tag[data-room="${id}"]`) || {dataset:{}}).dataset.hl = '1'); b.addEventListener('pointerleave', () => (document.querySelector(`.room-tag[data-room="${id}"]`) || {dataset:{}}).dataset.hl = '0');
+      const b = document.createElement('button'); b.innerHTML = `<b>${i + 1}</b><span>${flat.rooms[id].def.name}</span>`; b.setAttribute('role', 'listitem'); b.addEventListener('pointerenter', () => dispatchEvent(new CustomEvent('roomhl', { detail: id }))); b.addEventListener('pointerleave', () => dispatchEvent(new CustomEvent('roomhl', { detail: null })));
       b.addEventListener('click', () => { store.set({ room: id }); goToAct('inside', stopFrac(i, flat.tour.length)); });
       list.appendChild(b);
     });

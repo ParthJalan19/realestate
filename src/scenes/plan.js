@@ -5,10 +5,19 @@ import { store } from '../store.js';
 import { orbit, makeDrag, clamp, ease, lerp, project, damp, stopFrac } from './util.js';
 import { goToAct } from '../ui/scroller.js';
 
+function numTex(n) {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 8; g.shadowOffsetY = 3;
+  g.fillStyle = '#16140f'; g.beginPath(); g.arc(64, 62, 48, 0, 7); g.fill();
+  g.shadowColor = 'transparent'; g.strokeStyle = '#c9a46a'; g.lineWidth = 4; g.beginPath(); g.arc(64, 62, 44, 0, 7); g.stroke();
+  g.fillStyle = '#f6f1e6'; g.font = '600 52px Georgia,serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), 64, 65);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+
 /** Isometric 3D dollhouse of the selected flat. */
 export function createPlanScene() {
   const root = new THREE.Group();
-  let plate = null, lights = null, bg = null, attached = null, hl = [], tags = [], panelEl = null;
+  let plate = null, lights = null, bg = null, attached = null, hl = [], panelEl = null, legendHl = null;
   const st = { dragAz: 0, vel: 0, el: 0, moved: 0, hover: null };
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
   let ctxRef = null, disposeDrag = null, last = 0, hoverRaf = false;
@@ -18,16 +27,14 @@ export function createPlanScene() {
     if (attached) root.remove(attached.group);
     attached = flat; flat.setMode('dollhouse'); flat.group.position.set(0, 0, 0); root.add(flat.group);
     // highlight planes + DOM tags
-    hl.forEach(m => { root.remove(m); m.geometry.dispose(); }); hl = [];
-    const host = document.getElementById('room-tags'); host.innerHTML = ''; tags = [];
+    hl.forEach(m => { root.remove(m); m.geometry.dispose(); m.material.map && m.material.map.dispose(); m.material.dispose(); }); hl = [];
     flat.tour.forEach((id, i) => {
       const r = flat.rooms[id], [x, z, w, d] = r.def.rect;
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xc9a46a, transparent: true, opacity: 0, depthWrite: false }));
       m.position.set(x + w / 2, 0.04, z + d / 2); m.userData.roomId = id; root.add(m); hl.push(m);
-      const b = document.createElement('button'); b.className = 'room-tag'; b.innerHTML = `<b>${i + 1}</b><span>${r.def.name}</span>`; b.setAttribute('aria-label', r.def.name); b.dataset.room = id;
-      b.addEventListener('click', () => enter(id));
-      b.addEventListener('pointerenter', () => { st.hover = id; }); b.addEventListener('pointerleave', () => { st.hover = null; });
-      host.appendChild(b); tags.push({ el: b, id, p: new THREE.Vector3(x + w / 2, 1.2, z + d / 2) });
+      const rad = Math.max(0.32, Math.min(0.55, Math.min(w, d) * 0.12));
+      const dec = new THREE.Mesh(new THREE.PlaneGeometry(rad * 2, rad * 2).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: numTex(i + 1), transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
+      dec.position.set(r.def.eye ? x + w / 2 : x + w / 2, 0.06, z + d / 2); dec.renderOrder = 3; root.add(dec); hl.push(dec); dec.userData.decal = true;
     });
     const size = new THREE.Vector3(); flat.bounds.getSize(size);
     st.size = Math.max(size.x, size.z); st.sx = size.x; st.sz = size.z;
@@ -61,12 +68,13 @@ export function createPlanScene() {
     const hit = ray.intersectObjects(attached.roomPlanes, false)[0];
     if (hit) enter(hit.object.userData.roomId);
   }
+  function onHl(e) { legendHl = e.detail; }
   function onDown() { st.moved = 0; }
 
   return {
     id: 'plan',
     mount(ctx) {
-      ctxRef = ctx;
+      ctxRef = ctx; addEventListener('roomhl', onHl);
       if (!plate) {
         plate = new THREE.Mesh(new THREE.CylinderGeometry(15, 15.4, 0.12, 64), new THREE.MeshStandardMaterial({ color: 0xf2ede2, roughness: 0.9 }));
         plate.receiveShadow = true; plate.scale.setScalar(1);
@@ -80,7 +88,7 @@ export function createPlanScene() {
       ctx.world.removeFromParent(); ctx.scene.backgroundIntensity = 1; ctx.scene.background = bg; ctx.scene.fog = null; ctx.scene.environment = ctx.envRoom; ctx.scene.environmentIntensity = 1; ctx.renderer.toneMappingExposure = 1.0;
       ctx.camera.fov = 32; ctx.camera.near = 0.5; ctx.camera.far = 400; ctx.camera.updateProjectionMatrix();
       ctx.renderer.shadowMap.enabled = ctx.quality.shadows;
-      disposeDrag = makeDrag(ctx.canvas, (dx, dy) => { st.dragAz -= dx * 0.006; st.vel = -dx * 0.006; st.el = clamp(st.el + dy * 0.003, -0.35, 0.3); st.moved += Math.abs(dx) + Math.abs(dy); });
+      disposeDrag = makeDrag(ctx.canvas, (dx, dy) => { st.dragAz -= dx * 0.006; st.vel = -dx * 0.006; st.el = clamp(st.el + dy * 0.003, -0.4, 0.3); st.moved += Math.abs(dx) + Math.abs(dy); });
       ctx.canvas.addEventListener('pointermove', onMove); ctx.canvas.addEventListener('click', onClick); ctx.canvas.addEventListener('pointerdown', onDown);
       attached = null; if (flats.current) attach(flats.current);
     },
@@ -91,30 +99,20 @@ export function createPlanScene() {
       st.dragAz += st.vel; st.vel *= Math.pow(0.04, dt);
       const e = ease(Math.min(1, t * 3)), s = st.size || 14, c = st.center;
       const az = Math.PI * 0.8 + t * 0.9 + st.dragAz + Math.sin(time * 0.15) * 0.05;
-      const el = lerp(1.15, 0.82, e) + st.el;
+      const el = lerp(1.2, 1.0, e) + st.el;
       const half = Math.tan((ctx.camera.fov * Math.PI) / 360), asp = ctx.width / ctx.height;
-      const fit = (Math.max((st.sx || s) / asp, (st.sz || s) * 0.85) * 0.5) / half * 1.25;
+      const fit = (Math.max((st.sx || s) / asp, (st.sz || s) * 0.85) * 0.5) / half * 1.55;
       const rr = lerp(fit * 1.5, fit, e);
       orbit(ctx.camera, c.x, 0.4, c.z, rr, az, el);
-      if (ctx.width > 900) ctx.camera.translateX(-rr * 0.2);
+      if (ctx.width > 900) ctx.camera.translateX(-rr * 0.14);
       for (let i = 0; i < hl.length; i++) {
-        const m = hl[i].material, on = hl[i].userData.roomId === st.hover;
+        if (hl[i].userData.decal) continue;
+        const m = hl[i].material, on = hl[i].userData.roomId === (st.hover || legendHl);
         m.opacity += ((on ? 0.38 : 0) - m.opacity) * damp(12, dt || 0.016);
-      }
-      const pr = (panelEl || (panelEl = document.querySelector('.ov-plan')))?.getBoundingClientRect(), lr = document.getElementById('room-list')?.getBoundingClientRect();
-      for (const tg of tags) {
-        const p = project(ctx.camera, tg.p.x, tg.p.y, tg.p.z, ctx.width, ctx.height);
-        if (p) {
-          tg.el.style.transform = `translate(${Math.round(p.x)}px,${Math.round(p.y)}px) translate(-50%,-50%)`;
-          // keep badges off the legend panel so nothing sits on top of text
-          const hit = r => r && r.width > 0 && p.x > r.left - 14 && p.x < r.right + 14 && p.y > r.top - 14 && p.y < r.bottom + 14;
-          tg.el.style.visibility = hit(pr) || hit(lr) ? 'hidden' : '';
-        }
-        tg.el.classList.toggle('on', tg.id === st.hover || tg.el.dataset.hl === '1');
       }
     },
     unmount(ctx) {
-      ctx.root.remove(root); disposeDrag && disposeDrag();
+      ctx.root.remove(root); disposeDrag && disposeDrag(); removeEventListener('roomhl', onHl);
       ctx.canvas.removeEventListener('pointermove', onMove); ctx.canvas.removeEventListener('click', onClick); ctx.canvas.removeEventListener('pointerdown', onDown);
     },
     refresh() { attached = null; }

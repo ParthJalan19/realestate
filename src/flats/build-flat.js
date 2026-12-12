@@ -164,7 +164,7 @@ export function buildFlat(layout) {
   let mode = 'dollhouse';
   function setMode(m) {
     mode = m;
-    walls.scale.y = m === 'dollhouse' ? 1.1 / WALL_H : 1;
+    walls.scale.y = m === 'dollhouse' ? 0.5 / WALL_H : 1;
     ceilings.visible = m !== 'dollhouse'; decor.visible = m !== 'dollhouse';
   }
   setMode('dollhouse');
