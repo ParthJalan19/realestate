@@ -6,12 +6,12 @@ import { orbit, makeDrag, clamp, ease, lerp, project, damp, stopFrac } from './u
 import { goToAct } from '../ui/scroller.js';
 
 function numTex(n) {
-  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
-  g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 8; g.shadowOffsetY = 3;
-  g.fillStyle = '#16140f'; g.beginPath(); g.arc(64, 62, 48, 0, 7); g.fill();
-  g.shadowColor = 'transparent'; g.strokeStyle = '#c9a46a'; g.lineWidth = 4; g.beginPath(); g.arc(64, 62, 44, 0, 7); g.stroke();
-  g.fillStyle = '#f6f1e6'; g.font = '600 52px Georgia,serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), 64, 65);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.arc(128, 128, 120, 0, 7); g.fill();
+  g.fillStyle = '#c9a46a'; g.beginPath(); g.arc(128, 128, 108, 0, 7); g.fill();
+  g.fillStyle = '#17140f'; g.beginPath(); g.arc(128, 128, 90, 0, 7); g.fill();
+  g.fillStyle = '#ffffff'; g.font = '700 ' + (n > 9 ? 96 : 118) + 'px Inter,Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), 128, 136);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 
 /** Isometric 3D dollhouse of the selected flat. */
@@ -27,14 +27,16 @@ export function createPlanScene() {
     if (attached) root.remove(attached.group);
     attached = flat; flat.setMode('dollhouse'); flat.group.position.set(0, 0, 0); root.add(flat.group);
     // highlight planes + DOM tags
-    hl.forEach(m => { root.remove(m); m.geometry.dispose(); m.material.map && m.material.map.dispose(); m.material.dispose(); }); hl = [];
+    hl.forEach(m => { root.remove(m); m.geometry && m.geometry.dispose(); m.material.map && m.material.map.dispose(); m.material.dispose(); }); hl = [];
+    const bsz = new THREE.Vector3(); flat.bounds.getSize(bsz);
     flat.tour.forEach((id, i) => {
       const r = flat.rooms[id], [x, z, w, d] = r.def.rect;
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xc9a46a, transparent: true, opacity: 0, depthWrite: false }));
       m.position.set(x + w / 2, 0.04, z + d / 2); m.userData.roomId = id; root.add(m); hl.push(m);
-      const rad = Math.max(0.32, Math.min(0.55, Math.min(w, d) * 0.12));
-      const dec = new THREE.Mesh(new THREE.PlaneGeometry(rad * 2, rad * 2).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: numTex(i + 1), transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
-      dec.position.set(r.def.eye ? x + w / 2 : x + w / 2, 0.06, z + d / 2); dec.renderOrder = 3; root.add(dec); hl.push(dec); dec.userData.decal = true;
+      const rad = Math.min(Math.min(w, d) * 0.3, Math.max(0.55, Math.max(bsz.x, bsz.z) * 0.026));
+      const dec = new THREE.Sprite(new THREE.SpriteMaterial({ map: numTex(i + 1), transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
+      dec.scale.set(rad * 2.1, rad * 2.1, 1); dec.center.set(0.5, 0.15);
+      dec.position.set(x + w / 2, 0.12, z + d / 2); dec.renderOrder = 3; root.add(dec); hl.push(dec); dec.userData.decal = true;
     });
     const size = new THREE.Vector3(); flat.bounds.getSize(size);
     st.size = Math.max(size.x, size.z); st.sx = size.x; st.sz = size.z;
@@ -102,7 +104,7 @@ export function createPlanScene() {
       const el = lerp(1.2, 1.0, e) + st.el;
       const half = Math.tan((ctx.camera.fov * Math.PI) / 360), asp = ctx.width / ctx.height;
       const rad = Math.hypot(st.sx || s, st.sz || s) / 2, wide = ctx.width > 900;
-      const fit = rad * (Math.max(st.sx, st.sz) / Math.min(st.sx, st.sz) > 1.9 ? 1.0 : 0.86) / (half * Math.min(1, asp * (wide ? 0.64 : 0.95)));
+      const fit = Math.max(rad * 0.9 / half, rad * 1.04 / (half * asp * (wide ? 0.6 : 0.95)));
       const rr = lerp(fit * 1.2, fit, e);
       orbit(ctx.camera, c.x, 0.4, c.z, rr, az, el);
       if (wide) ctx.camera.translateX(-rr * half * asp * 0.24);
