@@ -102,7 +102,7 @@ export function createPlanScene() {
       const el = lerp(1.2, 1.0, e) + st.el;
       const half = Math.tan((ctx.camera.fov * Math.PI) / 360), asp = ctx.width / ctx.height;
       const rad = Math.hypot(st.sx || s, st.sz || s) / 2, wide = ctx.width > 900;
-      const fit = rad * 0.86 / (half * Math.min(1, asp * (wide ? 0.64 : 0.95)));
+      const fit = rad * (Math.max(st.sx, st.sz) / Math.min(st.sx, st.sz) > 1.9 ? 1.0 : 0.86) / (half * Math.min(1, asp * (wide ? 0.64 : 0.95)));
       const rr = lerp(fit * 1.2, fit, e);
       orbit(ctx.camera, c.x, 0.4, c.z, rr, az, el);
       if (wide) ctx.camera.translateX(-rr * half * asp * 0.24);
